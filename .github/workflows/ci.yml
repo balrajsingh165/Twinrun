@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: quality gate (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.14"
+      - name: Install pinned tools
+        run: |
+          cargo install cargo-deny --version 0.22.3 --locked
+          python -m pip install ruff==0.17.7
+      - name: Run the quality gate
+        run: python tools/verify.py
+
+  codepages:
+    name: code page provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ICU_COMMIT: 664a72ac0b2d9e2b7682781d339842fce6494fe3
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.14"
+      - name: Fetch the pinned ICU mapping files
+        run: |
+          mkdir -p "$RUNNER_TEMP/ucm"
+          for name in ibm-37_P100-1995 ibm-500_P100-1995 ibm-1047_P100-1995 ibm-1140_P100-1997; do
+            curl --fail --silent --show-error --location \
+              --output "$RUNNER_TEMP/ucm/$name.ucm" \
+              "https://raw.githubusercontent.com/unicode-org/icu/$ICU_COMMIT/icu4c/source/data/mappings/$name.ucm"
+          done
+      - name: Verify the committed tables match the pinned sources
+        run: python tools/gen_codepages.py --ucm-dir "$RUNNER_TEMP/ucm" --check
