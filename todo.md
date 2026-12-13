@@ -41,8 +41,9 @@ These apply to 100% of changes. They are not ticked; they are the definition of 
 - [x] T-011 Move `prd.md` into `docs/` — done 2026-12-13
 - [x] T-012 Create this file with the full backlog derived from the PRD — done 2026-12-13
 - [ ] T-013 Push the bootstrap branch, open a pull request and confirm CI is green on both runners. The workflow has never run on GitHub `[founder]`
-- [ ] T-014 Protect `main`: require a pull request, one review, a passing gate and linear history (SEC-008) `[founder]`
-- [ ] T-015 Enable GitHub private vulnerability reporting, secret scanning and push protection (SEC-008) `[founder]`
+- [x] T-014 Protect `main`: pull request, all three CI checks up to date, linear history, resolved conversations, no force push or deletion, enforced for admins, squash merge only (SEC-008) — done 2026-12-13
+- [ ] T-022 Require one approving review on `main` once a second maintainer exists. Set to zero while the owner is the only collaborator `[founder]`
+- [x] T-015 Enable GitHub private vulnerability reporting, secret scanning and push protection (SEC-008) — done 2026-12-13
 - [ ] T-016 Name a security contact and confirm the response targets in `docs/SECURITY.md` `[founder]`
 - [ ] T-017 Decide whether to run the 30-day validation in PRD section 20. This is the decision the PRD asks for `[founder]`
 - [ ] T-018 Decide the language of the Phase 1 command-line tool and control plane. The PRD proposes Go; see ADR 0001 `[founder]`

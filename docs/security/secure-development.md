@@ -16,8 +16,8 @@ Each practice is marked **In place** or **Planned** with its todo item. Nothing 
 | Verify | One quality gate, identical locally and in CI | In place |
 | Verify | Dependency policy on every change | In place |
 | Verify | Fuzzing of parsers and decoders | Planned: T-110, T-301 |
-| Verify | Secret scanning | Planned: T-015, T-320 |
-| Review | Pull request, code-owner review, security checklist | Template in place; enforcement is T-014 |
+| Verify | Secret scanning | GitHub secret scanning and push protection on; gate step planned: T-320 |
+| Review | Pull request, code-owner review, security checklist | Branch protection on `main` since 2026-12-13; approvals required once a second maintainer exists (T-022) |
 | Build | Pinned compiler, lockfile, pinned CI actions | In place |
 | Build | Reproducible builds proven in CI | Planned: T-323 |
 | Release | Signed artifacts, software bill of materials | Planned: T-321, T-322 |
@@ -98,7 +98,7 @@ Adding or widening an entry in `deny.toml` is a security change and needs its ow
 ### 6.1 Rules
 
 - No direct commits to `main`. Every change arrives by pull request. Enforcement by branch protection is T-014.
-- At least one approving review from a code owner who did not write the change.
+- At least one approving review from a code owner who did not write the change, once a second maintainer exists (T-022). Until then branch protection requires zero approvals and the owner self-reviews against the checklist.
 - The gate must pass on both runners.
 - Linear history by squash merge.
 - A change to anything in section 6.2 needs a reviewer who reads it specifically for security.

@@ -94,7 +94,7 @@ docs(security): add threat model for the copybook parser
 - State and justify any new dependency, lint exception or `debug_assert!`.
 - State which entries in [risks](risks.md) the change affects.
 - CI must pass on Linux and Windows.
-- At least one review from a code owner. The reviewer works through the checklist in coding standards, section 13.
+- Review by a code owner, who works through the checklist in coding standards, section 13. While the owner is the only maintainer, `main` requires zero approvals so the owner can merge; one approval becomes mandatory when a second maintainer joins (T-022).
 - Merge by squash, so `main` has one single-line commit per change and a linear history.
 
 ## 6. Definition of done

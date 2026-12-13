@@ -46,7 +46,7 @@ The security requirements of PRD section 10.1, with status on 2026-12-13.
 | SEC-005 | Least-privilege service accounts for each connector, documented per connector | P0 | Not started | No connectors exist | Document with each connector |
 | SEC-006 | Secrets held only in the customer's vault | P0 | Not started | No secrets are used. `.gitignore` excludes common key and environment files | T-320, T-326 |
 | SEC-007 | Independent penetration test before general availability and yearly after | P1 | Not started | | T-605 |
-| SEC-008 | Secure development lifecycle with dependency scanning and code review on every change | P0 | Partial | Quality gate `tools/verify.py`; `cargo deny` for advisories, licences, sources and duplicates; Dependabot; pull request template and review checklist; `CODEOWNERS` | Branch protection T-014; secret scanning T-015, T-320; fuzzing T-110, T-301; nightly advisory check T-328 |
+| SEC-008 | Secure development lifecycle with dependency scanning and code review on every change | P0 | Partial | Quality gate `tools/verify.py`; `cargo deny` for advisories, licences, sources and duplicates; Dependabot; pull request template and review checklist; `CODEOWNERS` | Branch protection on `main` and GitHub secret scanning with push protection enabled 2026-12-13; approvals T-022; gate secret scan T-320; fuzzing T-110, T-301; nightly advisory check T-328 |
 | SEC-009 | Mainframe-side components ship with source available for customer review | P1 | Not started | No mainframe components exist | T-604 |
 
 ## 3. Controls that exist in the repository today
