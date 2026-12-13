@@ -40,7 +40,7 @@ These apply to 100% of changes. They are not ticked; they are the definition of 
 - [x] T-010 Create the security documentation: policy, posture and control matrix, threat model, secure development, data handling (SEC-008) — done 2026-12-13
 - [x] T-011 Move `prd.md` into `docs/` — done 2026-12-13
 - [x] T-012 Create this file with the full backlog derived from the PRD — done 2026-12-13
-- [ ] T-013 Push the bootstrap branch, open a pull request and confirm CI is green on both runners. The workflow has never run on GitHub `[founder]`
+- [x] T-013 Push the bootstrap branch, open a pull request and confirm CI is green on both runners — done 2026-12-13
 - [x] T-014 Protect `main`: pull request, all three CI checks up to date, linear history, resolved conversations, no force push or deletion, enforced for admins, squash merge only (SEC-008) — done 2026-12-13
 - [ ] T-022 Require one approving review on `main` once a second maintainer exists. Set to zero while the owner is the only collaborator `[founder]`
 - [x] T-015 Enable GitHub private vulnerability reporting, secret scanning and push protection (SEC-008) — done 2026-12-13
