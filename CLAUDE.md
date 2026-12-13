@@ -81,6 +81,7 @@ These are enforced by the gate. A change that violates one does not merge.
 
 - Work on a branch named `type/short-description`. Do not commit to `main` directly.
 - Commit messages are a single line in Conventional Commits form: `feat(codec): decode COMP-5 fields`. No body, no trailers and no `Co-Authored-By` line.
+- Pull request descriptions, issues and comments carry no AI attribution: never add a "Generated with Claude Code" line or similar footer.
 - Run `python tools/verify.py` before every commit. Do not bypass hooks or checks.
 - Pushing the working branch is allowed. Never force-push. Open pull requests only when asked.
 
