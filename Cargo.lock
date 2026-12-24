@@ -9,3 +9,11 @@ version = "0.1.0"
 [[package]]
 name = "twinrun-copybook"
 version = "0.1.0"
+
+[[package]]
+name = "twinrun-record"
+version = "0.1.0"
+dependencies = [
+ "twinrun-codec",
+ "twinrun-copybook",
+]

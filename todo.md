@@ -73,7 +73,8 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [x] T-102 Decode and encode EBCDIC code pages CP037, CP500, CP1047 and CP1140 from digest-pinned ICU tables, with an exhaustive round-trip test (CMP-002) — done 2026-12-13
 - [x] T-103 Decode native byte order binary (`COMP-5`) including little-endian targets (CMP-003) — done 2026-12-25
 - [ ] T-104 Decode floating point: `COMP-1` and `COMP-2` in IBM hexadecimal and IEEE binary forms (CMP-003) `[z/OS]`
-- [ ] T-105 Decode zoned sign variants: `SIGN LEADING`, `SIGN SEPARATE` and ASCII overpunch for target-side files (CMP-003)
+- [x] T-105 Decode EBCDIC zoned sign variants: `SIGN LEADING` and `SIGN SEPARATE`, leading and trailing (CMP-003) — done 2026-12-25
+- [ ] T-112 Decode ASCII zoned overpunch as written by migrated target-side files (CMP-003)
 - [ ] T-106 Add a strict sign mode that accepts preferred sign codes only, and validate unsigned fields (CMP-003) `[z/OS]`
 - [ ] T-107 Prove decoders against a reference: generate a corpus with an open-source COBOL compiler and compare decoded values (CMP-003 acceptance, PRD section 18)
 - [x] T-108 Add exact decimal difference and absolute and relative tolerance checks (CMP-008) — done 2026-12-25
@@ -91,7 +92,7 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [x] T-125 Support fixed `OCCURS`, including nested tables (CMP-001) — done 2026-12-25
 - [ ] T-126 Support `OCCURS DEPENDING ON` with per-record length resolution (CMP-001)
 - [x] T-127 Compute offsets and lengths with checked arithmetic under explicit limits: source size, entry count, digits, record length (CMP-001) — done 2026-12-25
-- [ ] T-128 Report unsupported clauses explicitly and count the affected bytes as unparsed. Never skip silently (CMP-023, R10)
+- [x] T-128 Report unsupported clauses explicitly and count the affected bytes as unparsed. Never skip silently (CMP-023, R10) — done 2026-12-25
 - [ ] T-129 Pass a public copybook test corpus and add a parser fuzz target (CMP-001 acceptance, PRD section 18)
 - [x] T-130 Publish the supported copybook subset in `docs/copybook-reference.md` (R10) — done 2026-12-25
 - [x] T-134 Parse `OCCURS DEPENDING ON` and reserve storage for the maximum count, keeping the controlling field name (CMP-001) — done 2026-12-25
@@ -103,7 +104,7 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 
 ### Records and import
 
-- [ ] T-140 Read fixed-length records as a stream with a reused buffer (CAP-001)
+- [x] T-140 Read fixed-length records as a stream with a reused buffer (CAP-001) — done 2026-12-25
 - [ ] T-141 Read variable-length records with record descriptor words. Confirm need with a design partner first (CAP-001)
 - [ ] T-142 Select the layout of each record by a discriminator field: header, detail, trailer (CMP-007)
 - [ ] T-143 Read CSV with declared types (CAP-001, CMP-012)
@@ -114,6 +115,10 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [ ] T-148 Prove a 10 GB fixed-width file imports with its copybook and no manual conversion (CAP-001 acceptance)
 - [ ] T-149 Decode and normalize dates: ISO, `YYYYMMDD` and Julian `YYYYDDD`, with time zones (CMP-010)
 - [ ] T-150 Implement string normalization options per field: trailing spaces, padding, case, null versus spaces versus low-values (CMP-011)
+- [x] T-151 Compile a layout into a decoding plan: one slot per field occurrence, decoder per slot, record decoded into reused cells with field errors kept per cell (CAP-001, CMP-016) — done 2026-12-25
+- [x] T-152 Decode exactly one definition per `REDEFINES` area, chosen explicitly in the plan (CMP-001) — done 2026-12-25
+- [x] T-153 Decide `OCCURS DEPENDING ON` presence per record in fixed-length files, reporting out-of-range and unreadable counts (CMP-001) — done 2026-12-25
+- [x] T-154 Measure record decoding throughput at the PRD target shape: 500 bytes, 40 fields (PRD section 10.4) — done 2026-12-25
 
 ### Mapping and alignment
 

@@ -9,7 +9,7 @@ This document describes code that exists today. It states exactly what the decod
 | Requirement | Supported today | Not yet supported |
 | --- | --- | --- |
 | CMP-002 EBCDIC code pages | CP037, CP500, CP1047, CP1140, decode and encode | Other pages, double-byte and mixed data |
-| CMP-003 numeric storage | Packed decimal (`COMP-3`); zoned decimal with trailing embedded sign; binary of 2, 4 and 8 bytes in either byte order (`COMP`, `COMP-4`, `COMP-5`) | Floating point `COMP-1`, `COMP-2` (T-104); `SIGN LEADING`, `SIGN SEPARATE`, ASCII overpunch (T-105); strict sign mode (T-106) |
+| CMP-003 numeric storage | Packed decimal (`COMP-3`); zoned decimal with leading or trailing, embedded or separate sign; binary of 2, 4 and 8 bytes in either byte order (`COMP`, `COMP-4`, `COMP-5`) | Floating point `COMP-1`, `COMP-2` (T-104); ASCII overpunch (T-112); strict sign mode (T-106) |
 | CMP-004 typed comparison | Exact decimal with numeric equality and ordering |
 | CMP-008 numeric tolerance | Exact signed difference; absolute and relative tolerance checks | Dates, strings, bytes (T-149, T-150, T-180) |
 
@@ -25,6 +25,8 @@ pub fn decode_packed(bytes: &[u8], scale: u8) -> Result<Decimal, DecodeError>;
 pub const MAX_PACKED_BYTES: usize = 20;
 
 pub fn decode_zoned(bytes: &[u8], scale: u8) -> Result<Decimal, DecodeError>;
+pub enum ZonedSign { TrailingEmbedded, LeadingEmbedded, TrailingSeparate, LeadingSeparate }
+pub fn decode_zoned_signed(bytes: &[u8], scale: u8, sign: ZonedSign) -> Result<Decimal, DecodeError>;
 pub const MAX_ZONED_BYTES: usize = 38;
 
 pub enum Signedness { Signed, Unsigned }
@@ -140,9 +142,18 @@ All six sign codes are accepted today. A strict mode that reports alternates is 
 
 **Layout.** One byte per digit. The high nibble (zone) is `F` and the low nibble is the digit, so digits are `0xF0` to `0xF9`. The zone of the last byte carries the sign, using the same six codes as packed decimal.
 
-**Supported.** EBCDIC data with a trailing embedded sign, which is the COBOL default.
+**Supported.** EBCDIC data with the sign in any of the four positions the `SIGN` clause allows. `decode_zoned` reads the default, trailing embedded. `decode_zoned_signed(bytes, scale, sign)` takes the position explicitly:
 
-**Not supported.** `SIGN LEADING`, `SIGN SEPARATE` and ASCII overpunch as produced by migrated systems that keep display-numeric files (T-105). These fail with `InvalidDigit` or `InvalidSign`; they are never misread.
+| `ZonedSign` | Layout | Example for `-123` |
+| --- | --- | --- |
+| `TrailingEmbedded` | Sign in the zone of the last digit | `F1 F2 D3` |
+| `LeadingEmbedded` | Sign in the zone of the first digit; every other digit has zone `F` | `D1 F2 F3` |
+| `TrailingSeparate` | Unsigned digits, then `+` (`0x4E`) or `-` (`0x60`) | `F1 F2 F3 60` |
+| `LeadingSeparate` | `+` or `-`, then unsigned digits | `60 F1 F2 F3` |
+
+Each form is copied to a stack buffer, rewritten to the trailing embedded form and decoded once, so every form has the same validation and limits. Error offsets refer to the original field, including the separate sign byte. A separate sign byte does not count towards the 38-digit limit. `+` and `-` have the same byte in all four supported code pages.
+
+**Not supported.** ASCII overpunch as produced by migrated systems that keep display-numeric files (T-112). It fails with `InvalidDigit` or `InvalidSign`; it is never misread.
 
 **Validation.** Every byte except the last must be `0xF0` to `0xF9`. The last byte must have a digit nibble of 0 to 9 and a valid sign zone. A space in a numeric field is `InvalidDigit` or `InvalidSign`.
 
@@ -282,13 +293,14 @@ How to read these numbers:
 
 ## 10. Test coverage of this crate
 
-39 tests, all in the modules they test. Each test docstring names the requirement it guards.
+43 tests, all in the modules they test. Each test docstring names the requirement it guards.
 
 | Module | Tests | What is exhaustive |
 | --- | --- | --- |
 | `decimal` | 7 | Not exhaustive. Covers canonical form, zero, ordering across signs and scales, extremes, text round trip, malformed text, range errors |
 | `packed` | 5 | Every value from 0 to 99,999 with both signs round-trips through an independent encoder |
 | `zoned` | 4 | Not exhaustive. Covers reference values, wide path, corrupt input, limits |
+| `zoned_sign` | 4 | Not exhaustive. Covers all four sign positions for one value, positive signs, error offsets with a leading sign byte, limits |
 | `binary` | 7 | Both byte orders agree on all 65,536 two-byte values, signed and unsigned. Otherwise each supported width, the most negative value of each, scale, and a sample of unsupported widths |
 | `tolerance` | 6 | Not exhaustive. Covers the CMP-008 acceptance example, zero tolerance, relative bounds, signed differences, extreme scales, negative tolerance |
 | `wide` | 3 | Not exhaustive. Covers the widening product at its extremes, overflow refusal, borrow across words |

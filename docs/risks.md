@@ -59,7 +59,7 @@ Found during implementation. Each has an owner action.
 | E9 | Heavy dependencies planned by the PRD (Arrow, Parquet, DuckDB) enlarge the supply chain of the verdict path | Medium | Medium | `deny.toml`; each needs an ADR | Decide in T-145 and T-187 with dependency counts in hand |
 | E10 | Canonical decimal drops the written scale. A requirement to report `12.50` versus `12.5` as a formatting difference would need the raw text | Low | Low | Raw bytes remain available to the comparison engine (CMP-023) | Revisit when string and report comparison are built |
 | E11 | Error messages include one offending byte or character. On unmasked data that is one byte of customer data in a log | Low | Low | Limit is one byte, by design and documented | Confirm acceptable in the first security review (A6) |
-| E12 | Throughput is measured for decoder primitives only. The 50,000 records per second target is unproven end to end | Medium | Medium | Figures are labelled as primitives only | End-to-end benchmark (T-305) |
+| E12 | Throughput is measured for decoding only: about 335,000 to 402,000 records per second for 500-byte, 40-field records on one thread. The 50,000 records per second target is unproven end to end | Medium | Medium | Figures are labelled as decode-only, with hardware and date | End-to-end benchmark once comparison exists (T-305) |
 
 ## 5. How risks are handled in day-to-day work
 

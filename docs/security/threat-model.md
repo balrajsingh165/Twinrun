@@ -101,13 +101,15 @@ A copybook is source text from the customer, but it must be treated as hostile: 
 | P5 | Wrong verdict | `OCCURS DEPENDING ON` count from data is out of range | Storage sized for the maximum count today. Per-record validation of the count against its bounds is T-126 | Partly built |
 | P6 | Wrong verdict | `REDEFINES` chosen wrongly, so bytes are read with the wrong layout | `REDEFINES` must name the preceding sibling area; a larger redefinition below level 01 is an error. Choosing which redefinition to read per record is explicit in the mapping (T-142) | Partly built |
 
-### 5.3 Record readers and import, planned
+### 5.3 Record readers and import, partly built
 
 | # | Category | Threat | Mitigation | Status |
 | --- | --- | --- | --- | --- |
-| I1 | Denial of service | A very large or malformed file exhausts memory | Streaming with a reused buffer. Memory independent of file size | Designed: T-140 |
-| I2 | Wrong verdict | A truncated final record is dropped | A partial record is an error and a limitation, never ignored | Designed: T-140 |
+| I1 | Denial of service | A very large or malformed file exhausts memory | Streaming with a reused buffer. Memory independent of file size | Built for fixed-length records (`FixedRecords`) |
+| I2 | Wrong verdict | A truncated final record is dropped | A partial record is an error and a limitation, never ignored | Built: `TruncatedRecord` |
 | I3 | Wrong verdict | A record matches no discriminator value and is skipped | Unmatched records are errors and are counted | Designed: T-142 |
+| I8 | Wrong verdict | Bytes of a `REDEFINES` area are decoded under every definition, turning valid data into invalid cells, or a `DEPENDING ON` table's unused occurrences are compared | One definition per area, chosen explicitly; occurrences beyond the count are `Absent`, and an unreadable or out-of-range count is reported | Built: `twinrun-record` |
+| I9 | Wrong verdict | One undecodable field causes the whole record to be dropped, hiding its other differences | Field failures stay in their cell; only a wrong record length rejects a record | Built: `twinrun-record` |
 | I4 | Tampering | A file changes between import and comparison | Content-addressed on import; digest verified on read (VLT-002) | Designed: T-361 |
 | I5 | Tampering | Path traversal or link following during import or pack extraction | Paths resolved and confined to the declared root. Archive entries validated before writing | Designed |
 | I6 | Denial of service | A hostile CSV or JSON line: huge field, deep nesting | Field size and depth limits in readers. Fuzzing | Designed: T-143, T-144, T-301 |

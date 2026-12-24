@@ -44,19 +44,19 @@ This matrix lists every numbered requirement in the [PRD](prd.md), the component
 
 | Status | Requirements |
 | --- | --- |
-| Not started | 148 |
-| Partial | 4 |
+| Not started | 146 |
+| Partial | 6 |
 | Foundation only | 1 |
 | Met at decoder level | 2 |
 | Started | 1 |
 
-Phase 1 has delivered the decoders and the copybook parser. No requirement is `Done` yet, because none is exercised end to end through the product.
+Phase 1 has delivered the decoders, the copybook parser and record decoding. No requirement is `Done` yet, because none is exercised end to end through the product.
 
 ## CAP: Capture (PRD 9.1)
 
 | ID | Priority | Phase | Requirement | Acceptance criterion | Component | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CAP-001 | P0 | 1 | Import customer-supplied batch input and output files (sequential, VSAM unloads, Db2 unloads, CSV, fixed-width) | A 10 GB fixed-width file with a matching copybook imports without manual conversion | Ingest gateway (import) | Not started |  |
+| CAP-001 | P0 | 1 | Import customer-supplied batch input and output files (sequential, VSAM unloads, Db2 unloads, CSV, fixed-width) | A 10 GB fixed-width file with a matching copybook imports without manual conversion | Ingest gateway (import) | Partial | `twinrun-record` streams fixed-length records and decodes them with a copybook layout (`tests/records.rs`). Open: the 10 GB acceptance run, variable-length records, CSV and Db2 unloads (T-141, T-143, T-148) |
 | CAP-002 | P0 | 1 | Import customer-supplied message logs (MQ message dumps, HTTP access logs with bodies, Kafka topic exports) | Request and response pairs are reconstructed by correlation identifier with 100% pairing on a clean log | Ingest gateway (import) | Not started |  |
 | CAP-003 | P1 | 2 to 3 | Capture HTTP, REST and SOAP traffic at a proxy or sidecar in front of legacy services | Requests and responses are recorded with headers, body, timing and a stable transaction identifier | Capture components | Not started |  |
 | CAP-004 | P1 | 2 to 3 | Capture IBM MQ request and reply traffic without changing applications | Messages on configured queues are recorded with message descriptor fields and payload, in put order | Capture components | Not started |  |
@@ -137,7 +137,7 @@ Phase 1 has delivered the decoders and the copybook parser. No requirement is `D
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CMP-001 | P0 | 1 | Parse COBOL copybooks, including REDEFINES, OCCURS, OCCURS DEPENDING ON, and nested groups | The parser passes a public copybook test corpus and the customer's own copybooks | `twinrun-copybook` | Partial | Layouts with `REDEFINES`, nested `OCCURS`, `OCCURS DEPENDING ON` (maximum size) and nested groups resolve exactly in `tests/layout.rs`. Open: public corpus (T-129), per-record `DEPENDING ON` (T-126), the constructs listed in `docs/copybook-reference.md` section 14 |
 | CMP-002 | P0 | 1 | Decode EBCDIC code pages, including at least CP037, CP1047, CP500 and CP1140 | Round-trip of all code points in each supported page | `twinrun-codec` | Met at decoder level | `ebcdic::tests::every_byte_round_trips_in_every_page` covers CP037, CP500, CP1047, CP1140 |
-| CMP-003 | P0 | 1 | Decode numeric storage formats: zoned decimal, packed decimal (COMP-3), binary (COMP, COMP-4, COMP-5), and floating point (COMP-1, COMP-2) | Decoded values match a reference implementation on a generated corpus | `twinrun-codec` | Partial | Zoned, packed and binary in both byte orders decode with tests in `packed`, `zoned`, `binary`. Open: COMP-1, COMP-2, sign variants, reference-corpus check (T-104 to T-107) |
+| CMP-003 | P0 | 1 | Decode numeric storage formats: zoned decimal, packed decimal (COMP-3), binary (COMP, COMP-4, COMP-5), and floating point (COMP-1, COMP-2) | Decoded values match a reference implementation on a generated corpus | `twinrun-codec`, `twinrun-record` | Partial | Zoned in all four EBCDIC sign positions, packed and binary in both byte orders decode, alone and through a layout (`zoned_sign`, `packed`, `binary`, `tests/records.rs`). Open: COMP-1, COMP-2, ASCII overpunch, strict signs, reference corpus (T-104, T-106, T-107, T-112) |
 | CMP-004 | P0 | 1 | Typed comparison: values are compared as numbers, dates, strings or bytes according to their declared type | `00012.50` in a legacy file equals `12.5` in a JSON response when both map to the same decimal field | `twinrun-codec`, comparison engine | Partial | `decimal::tests::equal_numbers_are_structurally_equal` proves the decimal example. Open: date, string and byte typing |
 | CMP-005 | P0 | 1 | Record alignment by declared business key, with detection of missing, extra and duplicate records | A run reports counts of matched, missing, extra and duplicate records | Comparison engine | Not started |  |
 | CMP-006 | P0 | 1 | Order-insensitive comparison where order is not part of the contract | Two files with the same records in different order compare as equal when the rule is set | Comparison engine | Not started |  |
@@ -157,7 +157,7 @@ Phase 1 has delivered the decoders and the copybook parser. No requirement is `D
 | CMP-020 | P1 | 2 to 3 | Scale: compare 1 billion records in a single run using horizontal workers | Linear scaling to at least 32 workers on the reference corpus [T] | Comparison engine | Not started |  |
 | CMP-021 | P0 | 1 | Deterministic results: the same fixtures, rules and target outputs always yield the same result hash | Re-evaluation produces an identical hash | Comparison engine | Foundation only | Canonical decimal text is deterministic (`decimal::tests::display_round_trips`). Result hash not built |
 | CMP-022 | P0 | 1 | Re-evaluation without re-run: new rules can be applied to stored outputs | A rule change re-scores a completed run without contacting the target | Comparison engine | Not started |  |
-| CMP-023 | P0 | 1 | Binary and opaque fields are compared byte-wise and flagged as unparsed | Unparsed bytes are counted in coverage as not semantically verified | Comparison engine | Not started |  |
+| CMP-023 | P0 | 1 | Binary and opaque fields are compared byte-wise and flagged as unparsed | Unparsed bytes are counted in coverage as not semantically verified | `twinrun-record`, comparison engine | Partial | `Plan::coverage` counts unparsed and uncovered bytes (`unparsed_fields_are_counted`). Byte-wise comparison is not built |
 
 ## RUL: Rules (PRD 9.7)
 
