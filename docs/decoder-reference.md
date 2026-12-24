@@ -9,8 +9,9 @@ This document describes code that exists today. It states exactly what the decod
 | Requirement | Supported today | Not yet supported |
 | --- | --- | --- |
 | CMP-002 EBCDIC code pages | CP037, CP500, CP1047, CP1140, decode and encode | Other pages, double-byte and mixed data |
-| CMP-003 numeric storage | Packed decimal (`COMP-3`); zoned decimal with trailing embedded sign; big-endian binary of 2, 4 and 8 bytes (`COMP`, `COMP-4`) | Native-order binary `COMP-5` (T-103); floating point `COMP-1`, `COMP-2` (T-104); `SIGN LEADING`, `SIGN SEPARATE`, ASCII overpunch (T-105); strict sign mode (T-106) |
-| CMP-004 typed comparison | Exact decimal with numeric equality and ordering | Dates, strings, bytes (T-149, T-150, T-180) |
+| CMP-003 numeric storage | Packed decimal (`COMP-3`); zoned decimal with trailing embedded sign; binary of 2, 4 and 8 bytes in either byte order (`COMP`, `COMP-4`, `COMP-5`) | Floating point `COMP-1`, `COMP-2` (T-104); `SIGN LEADING`, `SIGN SEPARATE`, ASCII overpunch (T-105); strict sign mode (T-106) |
+| CMP-004 typed comparison | Exact decimal with numeric equality and ordering |
+| CMP-008 numeric tolerance | Exact signed difference; absolute and relative tolerance checks | Dates, strings, bytes (T-149, T-150, T-180) |
 
 The crate has no dependencies, contains no `unsafe` code and never panics on any input.
 
@@ -27,7 +28,15 @@ pub fn decode_zoned(bytes: &[u8], scale: u8) -> Result<Decimal, DecodeError>;
 pub const MAX_ZONED_BYTES: usize = 38;
 
 pub enum Signedness { Signed, Unsigned }
+pub enum ByteOrder { BigEndian, LittleEndian }
 pub fn decode_binary(bytes: &[u8], signedness: Signedness, scale: u8) -> Result<Decimal, DecodeError>;
+pub fn decode_binary_ordered(bytes: &[u8], signedness: Signedness, order: ByteOrder, scale: u8) -> Result<Decimal, DecodeError>;
+
+impl Decimal {
+    pub fn difference(self, other: Decimal) -> Result<Decimal, DecodeError>;
+    pub fn within_absolute(self, other: Decimal, tolerance: Decimal) -> Result<bool, DecodeError>;
+    pub fn within_relative(self, other: Decimal, tolerance: Decimal) -> Result<bool, DecodeError>;
+}
 
 pub enum CodePage { Cp037, Cp500, Cp1047, Cp1140 }
 pub enum DecodeError { /* see section 7 */ }
@@ -77,6 +86,22 @@ Whitespace is not trimmed. Trimming is a normalization rule that must be chosen 
 | Largest magnitude | `u128::MAX`, about `3.4 * 10^38` | All 38-digit values fit; some 39-digit values do not |
 
 COBOL numeric fields hold at most 18 digits, or 31 with extended arithmetic, so every COBOL value fits with room to spare.
+
+### 3.5 Difference and tolerance (CMP-008)
+
+| Method | Result | Fails with |
+| --- | --- | --- |
+| `a.difference(b)` | `a - b` exactly, at the larger of the two scales, canonical | `Overflow` when the result exceeds the 128-bit magnitude |
+| `a.within_absolute(b, t)` | `|a - b| <= t` | `NegativeTolerance` when `t < 0`. Otherwise total |
+| `a.within_relative(b, t)` | `|a - b| <= t * max(|a|, |b|)`. Symmetric in `a` and `b` | `NegativeTolerance` when `t < 0`; `Overflow` when the exact product exceeds 256 bits |
+
+**Method.** Operands are aligned to a common scale by multiplying each magnitude by a power of ten into a 256-bit integer. A 128-bit magnitude times `10^38` always fits, so alignment is total and nothing is rounded. Relative checks compare `|a - b| * 10^scale(t)` with `magnitude(t) * max(|a|, |b|)`, both as exact 256-bit products, so no division is needed.
+
+**Semantics chosen.** The relative bound uses the larger magnitude of the two values, so swapping legacy and target never changes the answer. Two zeros are within any tolerance, including zero. A tolerance of zero means numeric equality: `12.50` is within zero of `12.5`.
+
+**Limits.** `within_relative` returns `Overflow` rather than guess when the exact comparison needs more than 256 bits. That needs both very large magnitudes and very long fractions, for example a 38-digit integer compared with a value at scale 38. COBOL data stays far inside the range.
+
+**Example.** The acceptance case of CMP-008: with `t = 0.01`, `10.005` against `10` is within tolerance and `10.02` against `10` is not.
 
 ## 4. Packed decimal (`COMP-3`)
 
@@ -132,9 +157,9 @@ All six sign codes are accepted today. A strict mode that reports alternates is 
 | `F1 F2 F3` | 2 | `1.23` |
 | `F0 F0 F1 F2 F5 C0` | 2 | `12.5` |
 
-## 6. Binary (`COMP`, `COMP-4`)
+## 6. Binary (`COMP`, `COMP-4`, `COMP-5`)
 
-**Layout.** Big-endian two's complement in 2, 4 or 8 bytes.
+**Layout.** Two's complement in 2, 4 or 8 bytes. `decode_binary` reads big-endian, which is how z/OS stores `COMP`, `COMP-4` and `COMP-5`. `decode_binary_ordered` takes the byte order explicitly, for files written by migrated systems on little-endian hardware, where native binary (`COMP-5` in Micro Focus and similar runtimes) is least significant byte first. Which order a given target writes is a property of its runtime and must be declared in the mapping, never guessed from the data.
 
 **Signedness** is declared by the caller from the picture clause. The same bytes `FF FE` are `-2` signed and `65534` unsigned.
 
@@ -151,6 +176,8 @@ All six sign codes are accepted today. A strict mode that reports alternates is 
 | `FF FE` | Unsigned | 0 | `65534` |
 | `00 00 30 39` | Signed | 2 | `123.45` |
 | `80 00 00 00 00 00 00 00` | Signed | 0 | `-9223372036854775808` |
+| `7B 00` little-endian | Signed | 0 | `123` |
+| `FE FF` little-endian | Signed | 0 | `-2` |
 
 ## 7. Errors
 
@@ -167,6 +194,7 @@ All six sign codes are accepted today. A strict mode that reports alternates is 
 | `UnsupportedWidth` | Binary field not 2, 4 or 8 bytes | Observed length |
 | `Unmappable` | Character absent from the code page | The character |
 | `InvalidText` | Text is not a decimal number | Nothing |
+| `NegativeTolerance` | A tolerance bound is below zero | Nothing |
 
 An error carries at most one byte or one character of the input. It never carries a whole field value. This keeps error output safe to log and to count without leaking record content. See [data handling](security/data-handling.md).
 
@@ -254,14 +282,16 @@ How to read these numbers:
 
 ## 10. Test coverage of this crate
 
-27 tests, all in the modules they test. Each test docstring names the requirement it guards.
+39 tests, all in the modules they test. Each test docstring names the requirement it guards.
 
 | Module | Tests | What is exhaustive |
 | --- | --- | --- |
 | `decimal` | 7 | Not exhaustive. Covers canonical form, zero, ordering across signs and scales, extremes, text round trip, malformed text, range errors |
 | `packed` | 5 | Every value from 0 to 99,999 with both signs round-trips through an independent encoder |
 | `zoned` | 4 | Not exhaustive. Covers reference values, wide path, corrupt input, limits |
-| `binary` | 4 | Not exhaustive. Covers each supported width, the most negative value of each, scale, and a sample of unsupported widths |
+| `binary` | 7 | Both byte orders agree on all 65,536 two-byte values, signed and unsigned. Otherwise each supported width, the most negative value of each, scale, and a sample of unsupported widths |
+| `tolerance` | 6 | Not exhaustive. Covers the CMP-008 acceptance example, zero tolerance, relative bounds, signed differences, extreme scales, negative tolerance |
+| `wide` | 3 | Not exhaustive. Covers the widening product at its extremes, overflow refusal, borrow across words |
 | `ebcdic` | 5 | All 256 bytes of all four pages round-trip |
 | `digits` | 2 | All 16 sign nibbles |
 

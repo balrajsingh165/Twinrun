@@ -49,6 +49,8 @@ pub enum DecodeError {
     },
     /// The text is not an optionally signed decimal number.
     InvalidText,
+    /// A tolerance bound is below zero.
+    NegativeTolerance,
 }
 
 impl fmt::Display for DecodeError {
@@ -86,6 +88,7 @@ impl fmt::Display for DecodeError {
                 write!(formatter, "character {character:?} is not in the code page")
             }
             Self::InvalidText => formatter.write_str("text is not a decimal number"),
+            Self::NegativeTolerance => formatter.write_str("tolerance is below zero"),
         }
     }
 }

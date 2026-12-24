@@ -26,7 +26,7 @@ Nine pillars deliver the answer (PRD section 7.1):
 
 | Item | State |
 | --- | --- |
-| `crates/twinrun-codec` | Built and tested. EBCDIC code pages, packed decimal, zoned decimal, big-endian binary, exact decimal. See the [decoder reference](decoder-reference.md) |
+| `crates/twinrun-codec` | Built and tested. EBCDIC code pages, packed decimal, zoned decimal, binary in either byte order, exact decimal with tolerance checks. See the [decoder reference](decoder-reference.md) |
 | Quality gate, source policy checker, code page generator | Built. See [coding standards](coding-standards.md) |
 | Everything else in this document | Not built |
 
@@ -43,7 +43,9 @@ Twinrun/
         digits.rs            checked accumulation, sign nibbles, total lookup
         packed.rs            COMP-3
         zoned.rs             DISPLAY numeric
-        binary.rs            COMP, COMP-4
+        binary.rs            COMP, COMP-4, COMP-5 in either byte order
+        tolerance.rs         exact difference, absolute and relative tolerance
+        wide.rs              256-bit helper for exact alignment
         ebcdic.rs            code page conversion
         ebcdic/tables.rs     generated tables
         error.rs             DecodeError

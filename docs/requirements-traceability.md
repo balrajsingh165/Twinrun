@@ -40,14 +40,14 @@ This matrix lists every numbered requirement in the [PRD](prd.md), the component
 | SEC | Security | 10.1 | 7 | 2 | 0 | 9 |
 | **All** | | | **76** | **68** | **12** | **156** |
 
-## Status on 2026-12-13
+## Status on 2026-12-25
 
 | Status | Requirements |
 | --- | --- |
-| Not started | 150 |
+| Not started | 149 |
 | Partial | 3 |
 | Foundation only | 1 |
-| Met at decoder level | 1 |
+| Met at decoder level | 2 |
 | Started | 1 |
 
 Phase 1 has delivered the numeric and text decoders only. No requirement is `Done` yet, because none is exercised end to end through the product.
@@ -137,12 +137,12 @@ Phase 1 has delivered the numeric and text decoders only. No requirement is `Don
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CMP-001 | P0 | 1 | Parse COBOL copybooks, including REDEFINES, OCCURS, OCCURS DEPENDING ON, and nested groups | The parser passes a public copybook test corpus and the customer's own copybooks | Copybook parser (planned `twinrun-copybook`) | Not started |  |
 | CMP-002 | P0 | 1 | Decode EBCDIC code pages, including at least CP037, CP1047, CP500 and CP1140 | Round-trip of all code points in each supported page | `twinrun-codec` | Met at decoder level | `ebcdic::tests::every_byte_round_trips_in_every_page` covers CP037, CP500, CP1047, CP1140 |
-| CMP-003 | P0 | 1 | Decode numeric storage formats: zoned decimal, packed decimal (COMP-3), binary (COMP, COMP-4, COMP-5), and floating point (COMP-1, COMP-2) | Decoded values match a reference implementation on a generated corpus | `twinrun-codec` | Partial | Zoned, packed and big-endian binary decode with tests in `packed`, `zoned`, `binary`. Open: COMP-5 native order, COMP-1, COMP-2, sign variants, reference-corpus check (T-103 to T-107) |
+| CMP-003 | P0 | 1 | Decode numeric storage formats: zoned decimal, packed decimal (COMP-3), binary (COMP, COMP-4, COMP-5), and floating point (COMP-1, COMP-2) | Decoded values match a reference implementation on a generated corpus | `twinrun-codec` | Partial | Zoned, packed and binary in both byte orders decode with tests in `packed`, `zoned`, `binary`. Open: COMP-1, COMP-2, sign variants, reference-corpus check (T-104 to T-107) |
 | CMP-004 | P0 | 1 | Typed comparison: values are compared as numbers, dates, strings or bytes according to their declared type | `00012.50` in a legacy file equals `12.5` in a JSON response when both map to the same decimal field | `twinrun-codec`, comparison engine | Partial | `decimal::tests::equal_numbers_are_structurally_equal` proves the decimal example. Open: date, string and byte typing |
 | CMP-005 | P0 | 1 | Record alignment by declared business key, with detection of missing, extra and duplicate records | A run reports counts of matched, missing, extra and duplicate records | Comparison engine | Not started |  |
 | CMP-006 | P0 | 1 | Order-insensitive comparison where order is not part of the contract | Two files with the same records in different order compare as equal when the rule is set | Comparison engine | Not started |  |
 | CMP-007 | P0 | 1 | Multi-record-type files, with layout chosen by a discriminator field | Header, detail and trailer records are each parsed with the correct layout | Comparison engine | Not started |  |
-| CMP-008 | P0 | 1 | Numeric tolerance rules, absolute and relative, per field | A tolerance of 0.01 passes a difference of 0.005 and fails 0.02 | Comparison engine | Not started |  |
+| CMP-008 | P0 | 1 | Numeric tolerance rules, absolute and relative, per field | A tolerance of 0.01 passes a difference of 0.005 and fails 0.02 | `twinrun-codec`, comparison engine | Met at decoder level | `tolerance::tests::absolute_tolerance_matches_the_acceptance_example`. Per-field rule wiring is T-181 |
 | CMP-009 | P1 | 2 to 3 | Rounding-mode analysis: when values differ within one unit of last place, report the likely rounding mode on each side | Half-up versus half-even differences are labelled as such | Comparison engine | Not started |  |
 | CMP-010 | P0 | 1 | Date and time normalization across formats and time zones | `2026-12-13`, `20261213` and Julian `2026347` compare as equal for a date field | Comparison engine | Not started |  |
 | CMP-011 | P0 | 1 | String normalization options: trailing spaces, padding, case, null versus spaces versus low-values | Each option can be enabled per field and is recorded in the result | Comparison engine | Not started |  |
