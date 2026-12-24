@@ -46,7 +46,7 @@ const fn build_powers() -> [NonZero<u128>; POWER_COUNT] {
 
 /// Returns ten raised to `scale` for any scale a `Decimal` can hold.
 /// The fallback is unreachable because construction rejects larger scales.
-fn power_of_ten(scale: u8) -> NonZero<u128> {
+pub(crate) fn power_of_ten(scale: u8) -> NonZero<u128> {
     debug_assert!(scale <= MAX_SCALE, "scale exceeds the power table");
     POWERS_OF_TEN
         .get(usize::from(scale))

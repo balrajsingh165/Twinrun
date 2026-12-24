@@ -8,9 +8,11 @@ mod digits;
 mod ebcdic;
 mod error;
 mod packed;
+mod tolerance;
+mod wide;
 mod zoned;
 
-pub use binary::{Signedness, decode_binary};
+pub use binary::{ByteOrder, Signedness, decode_binary, decode_binary_ordered};
 pub use decimal::{Decimal, MAX_SCALE};
 pub use ebcdic::CodePage;
 pub use error::DecodeError;

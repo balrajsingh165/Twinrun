@@ -71,12 +71,12 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [x] T-100 Canonical exact decimal with numeric equality, ordering, text parsing and display (CMP-004) — done 2026-12-13
 - [x] T-101 Decode packed decimal, zoned decimal with trailing embedded sign, and big-endian binary of 2, 4 and 8 bytes (CMP-003) — done 2026-12-13
 - [x] T-102 Decode and encode EBCDIC code pages CP037, CP500, CP1047 and CP1140 from digest-pinned ICU tables, with an exhaustive round-trip test (CMP-002) — done 2026-12-13
-- [ ] T-103 Decode native byte order binary (`COMP-5`) including little-endian targets (CMP-003)
+- [x] T-103 Decode native byte order binary (`COMP-5`) including little-endian targets (CMP-003) — done 2026-12-25
 - [ ] T-104 Decode floating point: `COMP-1` and `COMP-2` in IBM hexadecimal and IEEE binary forms (CMP-003) `[z/OS]`
 - [ ] T-105 Decode zoned sign variants: `SIGN LEADING`, `SIGN SEPARATE` and ASCII overpunch for target-side files (CMP-003)
 - [ ] T-106 Add a strict sign mode that accepts preferred sign codes only, and validate unsigned fields (CMP-003) `[z/OS]`
 - [ ] T-107 Prove decoders against a reference: generate a corpus with an open-source COBOL compiler and compare decoded values (CMP-003 acceptance, PRD section 18)
-- [ ] T-108 Add exact decimal difference and absolute and relative tolerance checks (CMP-008)
+- [x] T-108 Add exact decimal difference and absolute and relative tolerance checks (CMP-008) — done 2026-12-25
 - [ ] T-109 Add a benchmark harness with recorded baselines and a regression threshold (PRD section 10.4)
 - [ ] T-110 Add fuzz targets for every decoder entry point (PRD section 18)
 - [ ] T-111 Confirm the truncation semantics of binary fields under `TRUNC(STD)`, `TRUNC(OPT)` and `TRUNC(BIN)` and document the comparison impact `[z/OS]`
