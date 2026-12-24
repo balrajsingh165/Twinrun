@@ -27,6 +27,7 @@ Nine pillars deliver the answer (PRD section 7.1):
 | Item | State |
 | --- | --- |
 | `crates/twinrun-codec` | Built and tested. EBCDIC code pages, packed decimal, zoned decimal, binary in either byte order, exact decimal with tolerance checks. See the [decoder reference](decoder-reference.md) |
+| `crates/twinrun-copybook` | Built and tested. Copybook source to a resolved layout: types, offsets, sizes, `REDEFINES`, `OCCURS`. See the [copybook reference](copybook-reference.md) |
 | Quality gate, source policy checker, code page generator | Built. See [coding standards](coding-standards.md) |
 | Everything else in this document | Not built |
 
@@ -50,6 +51,14 @@ Twinrun/
         ebcdic/tables.rs     generated tables
         error.rs             DecodeError
       examples/throughput.rs measurement probe
+    twinrun-copybook/        copybook parser (built)
+      src/
+        lexer.rs             fixed and free format tokens
+        picture.rs           picture string analysis
+        entry.rs             entries and clauses
+        layout.rs            tree, types, sizes, offsets, lookup
+        error.rs             ParseError
+      tests/layout.rs        layouts through the public API
   tools/
     verify.py                the quality gate
     policy_check.py          no-comment and docstring enforcement
@@ -158,7 +167,7 @@ Names and boundaries are a proposal. Each is created by the todo item that needs
 | Crate | Responsibility | Depends on | Todo |
 | --- | --- | --- | --- |
 | `twinrun-codec` | Field-level decoding | Nothing | Built; T-103 to T-111 |
-| `twinrun-copybook` | Copybook source to resolved layout: fields, types, offsets, lengths | `twinrun-codec` for types | T-120 to T-130 |
+| `twinrun-copybook` | Copybook source to resolved layout: fields, types, offsets, lengths | Nothing | Built; T-126, T-128, T-129, T-131 to T-136 open |
 | `twinrun-record` | Record readers, layout selection, decoding into typed batches | `twinrun-codec`, `twinrun-copybook` | T-140 to T-150 |
 | `twinrun-rules` | Rule, mapping and policy models, schemas and validation | None of ours | T-160, T-200 to T-205 |
 | `twinrun-compare` | Alignment, typed comparison, control totals, differences | `twinrun-record`, `twinrun-rules` | T-161 to T-188 |
@@ -197,7 +206,10 @@ Every input-driven size has a named, documented maximum that is checked before m
 | Packed field length | Yes | 20 bytes |
 | Zoned field length | Yes | 38 bytes |
 | Decimal scale | Yes | 38 |
-| Copybook size, nesting depth, field count, record length, `OCCURS` product | No | To be set in T-127 |
+| Copybook source size | Yes | 4 MiB |
+| Copybook entry count | Yes | 65,536 |
+| Nesting depth | Yes, by construction | 49 levels |
+| Record length including every `OCCURS` occurrence | Yes | 16 MiB |
 | File size, record count per run | No | PRD targets: 500 GB, one billion records |
 
 ## 7. Determinism and the result hash

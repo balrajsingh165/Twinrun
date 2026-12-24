@@ -30,6 +30,7 @@ Every project document lives in this folder. Only `README.md`, `CLAUDE.md` and `
 | --- | --- |
 | [architecture.md](architecture.md) | Components, data flow, planned crates, algorithms and data structures, deployment |
 | [decoder-reference.md](decoder-reference.md) | Exact behaviour of `twinrun-codec`: encodings, limits, errors, provenance, measured throughput |
+| [copybook-reference.md](copybook-reference.md) | Exact behaviour of `twinrun-copybook`: the supported copybook subset, sizes, limits and errors |
 | [data-formats.md](data-formats.md) | Core entities, fixture layout, rule, mapping and policy files |
 | [interfaces.md](interfaces.md) | Command line, REST API, machine-readable result and the Rust library surface |
 | [coding-standards.md](coding-standards.md) | The safety, style, performance and determinism rules, and how each is enforced |
