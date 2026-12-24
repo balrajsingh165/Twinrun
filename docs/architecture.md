@@ -28,6 +28,7 @@ Nine pillars deliver the answer (PRD section 7.1):
 | --- | --- |
 | `crates/twinrun-codec` | Built and tested. EBCDIC code pages, packed decimal, zoned decimal, binary in either byte order, exact decimal with tolerance checks. See the [decoder reference](decoder-reference.md) |
 | `crates/twinrun-copybook` | Built and tested. Copybook source to a resolved layout: types, offsets, sizes, `REDEFINES`, `OCCURS`. See the [copybook reference](copybook-reference.md) |
+| `crates/twinrun-record` | Built and tested. Decoding plans, fixed-length record streaming, typed cells, byte coverage. See the [record reference](record-reference.md) |
 | Quality gate, source policy checker, code page generator | Built. See [coding standards](coding-standards.md) |
 | Everything else in this document | Not built |
 
@@ -59,6 +60,14 @@ Twinrun/
         layout.rs            tree, types, sizes, offsets, lookup
         error.rs             ParseError
       tests/layout.rs        layouts through the public API
+    twinrun-record/          record decoding (built)
+      src/
+        plan.rs              layout to slots, redefinition choice, depending-on guards
+        decode.rs            one pass per record into reused cells
+        reader.rs            fixed-length streaming
+        error.rs             PlanError, RecordError, ReadError
+      tests/records.rs       copybook to cells, end to end
+      examples/record_throughput.rs
   tools/
     verify.py                the quality gate
     policy_check.py          no-comment and docstring enforcement
@@ -168,7 +177,7 @@ Names and boundaries are a proposal. Each is created by the todo item that needs
 | --- | --- | --- | --- |
 | `twinrun-codec` | Field-level decoding | Nothing | Built; T-103 to T-111 |
 | `twinrun-copybook` | Copybook source to resolved layout: fields, types, offsets, lengths | Nothing | Built; T-126, T-128, T-129, T-131 to T-136 open |
-| `twinrun-record` | Record readers, layout selection, decoding into typed batches | `twinrun-codec`, `twinrun-copybook` | T-140 to T-150 |
+| `twinrun-record` | Record readers, layout selection, decoding into typed cells and batches | `twinrun-codec`, `twinrun-copybook` | Built; T-141 to T-150 open |
 | `twinrun-rules` | Rule, mapping and policy models, schemas and validation | None of ours | T-160, T-200 to T-205 |
 | `twinrun-compare` | Alignment, typed comparison, control totals, differences | `twinrun-record`, `twinrun-rules` | T-161 to T-188 |
 | `twinrun-evidence` | Hashing, run record, signing, audit chain, evidence pack | None of ours | T-260 to T-266 |

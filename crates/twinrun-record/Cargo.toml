@@ -1,0 +1,16 @@
+[package]
+name = "twinrun-record"
+description = "Decodes fixed-length mainframe records into typed cells using a resolved copybook layout"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+twinrun-codec = { path = "../twinrun-codec" }
+twinrun-copybook = { path = "../twinrun-copybook" }
+
+[lints]
+workspace = true

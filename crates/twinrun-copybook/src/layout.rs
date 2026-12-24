@@ -169,6 +169,15 @@ impl Layout {
         &self.fields
     }
 
+    /// Iterates over every field with its identifier, in source order.
+    /// Parents are always visited before their children.
+    pub fn iter(&self) -> impl Iterator<Item = (FieldId, &Field)> {
+        self.fields
+            .iter()
+            .enumerate()
+            .map(|(index, field)| (FieldId(index), field))
+    }
+
     /// Returns the top-level fields in source order.
     /// Each one's `extent` is the length of its record.
     #[must_use]
