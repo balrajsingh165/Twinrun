@@ -131,13 +131,15 @@ The highest-risk area for a wrong verdict, because a rule is a legitimate way to
 | U8 | Elevation of privilege | A coding agent edits rules or approvals to pass the gate | Agent interface is read-only. Rule changes go through human review | Designed: INT-008 |
 | U9 | Tampering | YAML features (anchors, aliases, tags) used to expand or disguise content | A restricted YAML subset with size and depth limits | Designed: T-200 |
 
-### 5.5 Comparison, triage and storage, planned
+### 5.5 Comparison, triage and storage, partly built
 
 | # | Category | Threat | Mitigation | Status |
 | --- | --- | --- | --- | --- |
-| C1 | Wrong verdict | Non-deterministic output: order, concurrency, hashing | Determinism rules in coding standards; each run executed twice in CI | Designed: T-303 |
-| C2 | Wrong verdict | Duplicate keys cause records to be paired wrongly | Duplicates detected and reported; never paired arbitrarily | Designed: T-163 |
-| C3 | Wrong verdict | Unparsed bytes are treated as verified | Compared byte-wise, flagged, counted against coverage | Designed: CMP-023 |
+| C1 | Wrong verdict | Non-deterministic output: order, concurrency, hashing | Determinism rules in coding standards; no hash-map order, time or threads in the comparison; `comparison_is_deterministic` runs each comparison twice. Running whole runs twice in CI is T-303 | Partly built |
+| C2 | Wrong verdict | Duplicate keys cause records to be paired wrongly | Duplicates are reported and skipped, never paired; out-of-order input stops the run with `Unsorted` | Built: `twinrun-compare` |
+| C3 | Wrong verdict | Unparsed bytes are treated as verified | Compared byte-wise and counted as unparsed in `Plan::coverage` | Built: `twinrun-record`, `twinrun-compare` |
+| C9 | Wrong verdict | Matching control totals are read as proof of equality | Totals are documented and named as a first pass only; any mismatch proves a difference, a match proves nothing on its own | Built: `twinrun-compare` |
+| C10 | Wrong verdict | Identical decoding failures on both sides are counted as verified | Treated as equivalent but counted in `Summary::invalid_on_both` for the limitations section | Built: `twinrun-compare` |
 | C4 | Wrong verdict | A green status hides limitations | Limitations generated and mandatory; "passed with limitations" wording | Designed: EVD-009, UXI-008 |
 | C5 | Tampering | Stored outputs or differences altered before re-scoring | Content addressing and digests verified on read | Designed |
 | C6 | Information disclosure | Decoded samples in the difference store expose data | Stored masked. Unmasked views need a permission and are audited (ADM-003) | Designed |

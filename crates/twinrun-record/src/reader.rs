@@ -3,7 +3,9 @@
 
 use std::io::{ErrorKind, Read};
 
-use crate::error::ReadError;
+use crate::decode::DecodedRecord;
+use crate::error::{ReadError, RecordError};
+use crate::plan::Plan;
 
 /// Most consecutive interrupted reads tolerated before giving up.
 /// Bounds the retry loop so a misbehaving source cannot spin forever.
@@ -67,5 +69,78 @@ impl<R: Read> FixedRecords<R> {
         }
         self.count = self.count.saturating_add(1);
         Ok(Some(&self.buffer))
+    }
+}
+
+/// Failure while reading and decoding the next record.
+/// Distinguishes input problems from records that do not fit the layout.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum StreamError {
+    /// The input could not be read.
+    Read(ReadError),
+    /// A record could not be decoded as a whole.
+    Record(RecordError),
+}
+
+impl core::fmt::Display for StreamError {
+    /// Writes the underlying error's single-line description.
+    /// No record content is included.
+    fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::Read(error) => error.fmt(formatter),
+            Self::Record(error) => error.fmt(formatter),
+        }
+    }
+}
+
+impl core::error::Error for StreamError {}
+
+/// Reads fixed-length records and decodes each with a plan.
+/// Combines `FixedRecords` and `Plan::decode` into one call per record.
+#[derive(Debug)]
+pub struct DecodingReader<'plan, R> {
+    /// Source of record bytes.
+    records: FixedRecords<R>,
+    /// Plan used to decode each record.
+    plan: &'plan Plan,
+}
+
+impl<'plan, R: Read> DecodingReader<'plan, R> {
+    /// Creates a reader of records of the plan's length from `source`.
+    /// Fails with `ZeroLength` when the plan's record length is zero.
+    pub fn new(source: R, plan: &'plan Plan) -> Result<Self, ReadError> {
+        Ok(Self {
+            records: FixedRecords::new(source, plan.record_length())?,
+            plan,
+        })
+    }
+
+    /// Returns the plan records are decoded with.
+    /// Cells of every decoded record line up with its slots.
+    #[must_use]
+    pub const fn plan(&self) -> &'plan Plan {
+        self.plan
+    }
+
+    /// Returns the number of complete records read so far.
+    /// Used to locate a record in reports by its position in the file.
+    #[must_use]
+    pub const fn records_read(&self) -> u64 {
+        self.records.records_read()
+    }
+
+    /// Reads and decodes the next record into `output`.
+    /// Returns `false` at a clean end of input.
+    pub fn next_into(&mut self, output: &mut DecodedRecord) -> Result<bool, StreamError> {
+        match self.records.next_record().map_err(StreamError::Read)? {
+            Some(bytes) => {
+                self.plan
+                    .decode(bytes, output)
+                    .map_err(StreamError::Record)?;
+                Ok(true)
+            }
+            None => Ok(false),
+        }
     }
 }

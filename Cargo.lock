@@ -7,6 +7,15 @@ name = "twinrun-codec"
 version = "0.1.0"
 
 [[package]]
+name = "twinrun-compare"
+version = "0.1.0"
+dependencies = [
+ "twinrun-codec",
+ "twinrun-copybook",
+ "twinrun-record",
+]
+
+[[package]]
 name = "twinrun-copybook"
 version = "0.1.0"
 

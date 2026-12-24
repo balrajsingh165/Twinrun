@@ -50,6 +50,8 @@ pub struct DecodedRecord {
     cells: Vec<Cell>,
     /// Text of every text cell, concatenated.
     text: String,
+    /// The record's bytes, for byte-wise comparison of unparsed slots.
+    raw: Vec<u8>,
 }
 
 impl DecodedRecord {
@@ -60,6 +62,7 @@ impl DecodedRecord {
         Self {
             cells: Vec::new(),
             text: String::new(),
+            raw: Vec::new(),
         }
     }
 
@@ -86,6 +89,13 @@ impl DecodedRecord {
     pub fn text_buffer(&self) -> &str {
         &self.text
     }
+
+    /// Returns the bytes of the record as read.
+    /// Unparsed slots are compared on these bytes, at the slot's offset and size.
+    #[must_use]
+    pub fn raw(&self) -> &[u8] {
+        &self.raw
+    }
 }
 
 impl Plan {
@@ -100,6 +110,8 @@ impl Plan {
         }
         output.cells.clear();
         output.text.clear();
+        output.raw.clear();
+        output.raw.extend_from_slice(record);
         output.cells.reserve(self.slots.len());
         for slot in &self.slots {
             let cell = match slot.guard {

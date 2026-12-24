@@ -123,20 +123,23 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 ### Mapping and alignment
 
 - [ ] T-160 Define the mapping file model, publish its schema and validate files against it (PRD section 12.4)
-- [ ] T-161 Align records by business key with a streaming merge join when inputs are sorted (CMP-005)
+- [x] T-161 Align records by business key with a streaming merge join when inputs are sorted, stopping on out-of-order input (CMP-005) — done 2026-12-25
 - [ ] T-162 Align unsorted inputs under a fixed memory bound with an external sort or partitioned hash join (CMP-005, PRD section 10.4)
-- [ ] T-163 Detect and count matched, missing, extra and duplicate records (CMP-005)
+- [x] T-163 Detect and count matched, missing, extra and duplicate records, and records with undecodable keys (CMP-005) — done 2026-12-25
 - [ ] T-164 Compare order-insensitively when order is not part of the contract (CMP-006)
 - [ ] T-165 Compare across formats through a mapping: fixed-width against JSON (CMP-012)
 
 ### Comparison
 
-- [ ] T-180 Compare fields by declared type: number, date, string, bytes (CMP-004)
-- [ ] T-181 Apply absolute and relative numeric tolerance per field (CMP-008)
+- [x] T-189 Compare numbers exactly, text by content and unparsed fields byte for byte, with presence and decoding failures as their own outcomes (CMP-004, CMP-016, CMP-023) — done 2026-12-25
+- [ ] T-180 Compare dates by declared type and format (CMP-004, CMP-010)
+- [x] T-190 Apply absolute numeric tolerance and ignore rules per field in the comparison (CMP-008, RUL-002) — done 2026-12-25
+- [ ] T-181 Apply relative numeric tolerance per field from rule files (CMP-008)
 - [ ] T-182 Compare return codes, abends, error messages and exception paths (CMP-016)
 - [ ] T-183 Compare batch end state: full file or table, row differences reported with keys (CMP-014)
-- [ ] T-184 Compute control totals as a fast first pass: counts, sums, hash totals. Target under one minute per GB (CMP-018)
-- [ ] T-185 Compare binary and opaque fields byte-wise and count them as not semantically verified (CMP-023)
+- [x] T-191 Compute control totals: record count, exact sum per numeric field, order-insensitive record hash (CMP-018) — done 2026-12-25
+- [ ] T-184 Measure control totals against the target of under one minute per GB (CMP-018)
+- [x] T-185 Compare binary and opaque fields byte-wise and count them as not semantically verified (CMP-023) — done 2026-12-25
 - [ ] T-186 Compute the result hash from fixture, rule-set and output hashes plus engine version (CMP-021)
 - [ ] T-187 Define the difference record and its store, and decide on Parquet with DuckDB in an ADR (PRD section 11.2)
 - [ ] T-188 Store target outputs before scoring so a rule change re-scores without a re-run (CMP-022)
@@ -180,7 +183,7 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 
 ### Quality of Twinrun itself: PRD section 18
 
-- [ ] T-300 Add property-based tests: a dataset compared with itself yields zero differences; every injected mutation is found
+- [x] T-300 Add property-based tests: a dataset compared with itself yields zero differences; every injected mutation is found — done 2026-12-25
 - [ ] T-301 Add fuzz targets for the copybook parser and every file reader
 - [ ] T-302 Build the reference application: one faithful migration and one with seeded defects. All seeded defects must be found
 - [ ] T-303 Add a CI job that executes every run twice and fails when result hashes differ (CMP-021)
