@@ -8,11 +8,12 @@ Twinrun compares what a legacy system produced with what its replacement produce
 
 Pre-release. No customers and no releases. Phase 1 (Twinrun Compare) has started.
 
-| Area | State on 2026-12-13 |
+| Area | State on 2026-12-25 |
 | --- | --- |
 | Product definition | [PRD draft v0.1](docs/prd.md), awaiting the founder's decision on the 30-day validation |
 | Decoder library `twinrun-codec` | Working and tested: EBCDIC (CP037, CP500, CP1047, CP1140), packed decimal, zoned decimal, binary in either byte order, exact decimal tolerance checks |
-| Copybook parser, comparison engine, rules, evidence, command-line tool | Not started. See [`todo.md`](todo.md) |
+| Copybook parser `twinrun-copybook` | Working and tested: layouts with `REDEFINES`, nested `OCCURS` and `OCCURS DEPENDING ON` (sized for the maximum). Supported subset in [`docs/copybook-reference.md`](docs/copybook-reference.md) |
+| Record readers, comparison engine, rules, evidence, command-line tool | Not started. See [`todo.md`](todo.md) |
 | CI | Workflow authored, not yet run on GitHub |
 
 ## Quick start

@@ -88,18 +88,18 @@ Status: **Built** exists in the repository. **Designed** is a stated requirement
 | D9 | Tampering | A compromised dependency alters decoding | The crate has no dependencies | Built |
 | D10 | Denial of service | Inputs not yet imagined | Fuzzing of every entry point | Open: T-110 |
 
-### 5.2 Copybook parser, planned
+### 5.2 Copybook parser, built
 
 A copybook is source text from the customer, but it must be treated as hostile: it sizes buffers and directs every later read.
 
 | # | Category | Threat | Mitigation | Status |
 | --- | --- | --- | --- | --- |
-| P1 | Denial of service | Deep nesting exhausts the stack | Iterative parsing with an explicit stack and a depth limit. No recursion | Designed: T-123, T-127 |
-| P2 | Denial of service | Nested `OCCURS` multiply to an enormous record length and allocation | Checked multiplication with a maximum record length, validated before any allocation | Designed: T-127 |
-| P3 | Denial of service | A huge or pathological copybook consumes time | Input size limit, linear-time tokenizer and parser | Designed: T-120 |
-| P4 | Wrong verdict | An unsupported clause is skipped, shifting every later offset | Unsupported clauses are reported and the affected bytes counted as unparsed. Nothing is skipped silently | Designed: T-128 |
-| P5 | Wrong verdict | `OCCURS DEPENDING ON` count from data is out of range | Count validated against declared bounds per record | Designed: T-126 |
-| P6 | Wrong verdict | `REDEFINES` chosen wrongly, so bytes are read with the wrong layout | Layout selection is explicit in the mapping. Ambiguity is an error | Designed: T-124, T-142 |
+| P1 | Denial of service | Deep nesting exhausts the stack | Level stack over an index arena; depth is at most 49 by construction. No recursion in any pass | Built |
+| P2 | Denial of service | Nested `OCCURS` multiply to an enormous record length and allocation | Checked multiplication capped at `MAX_RECORD_BYTES` (16 MiB); sizes are numbers, nothing is allocated per occurrence | Built |
+| P3 | Denial of service | A huge or pathological copybook consumes time | `MAX_SOURCE_BYTES` (4 MiB) and `MAX_ENTRIES` (65,536); every pass is linear | Built |
+| P4 | Wrong verdict | An unsupported clause is skipped, shifting every later offset | Every construct that could change offsets and is not supported is refused with a line-numbered error. Counting unparsed bytes at record level is T-128 | Built for the parser |
+| P5 | Wrong verdict | `OCCURS DEPENDING ON` count from data is out of range | Storage sized for the maximum count today. Per-record validation of the count against its bounds is T-126 | Partly built |
+| P6 | Wrong verdict | `REDEFINES` chosen wrongly, so bytes are read with the wrong layout | `REDEFINES` must name the preceding sibling area; a larger redefinition below level 01 is an error. Choosing which redefinition to read per record is explicit in the mapping (T-142) | Partly built |
 
 ### 5.3 Record readers and import, planned
 

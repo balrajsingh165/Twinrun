@@ -81,19 +81,25 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [ ] T-110 Add fuzz targets for every decoder entry point (PRD section 18)
 - [ ] T-111 Confirm the truncation semantics of binary fields under `TRUNC(STD)`, `TRUNC(OPT)` and `TRUNC(BIN)` and document the comparison impact `[z/OS]`
 
-### Copybook parser: planned `twinrun-copybook`
+### Copybook parser: `twinrun-copybook`
 
-- [ ] T-120 Tokenize fixed-format copybook source: sequence and indicator columns, continuation lines, comment lines, periods (CMP-001)
-- [ ] T-121 Parse data description entries: level numbers, names, `FILLER`, `PIC`, `USAGE`, `SIGN`, `VALUE`, and levels 66, 77 and 88 (CMP-001)
-- [ ] T-122 Expand picture strings into category, digits, scale and byte length, including `S`, `V`, `P` and repeat counts (CMP-001)
-- [ ] T-123 Build the layout tree iteratively with a level stack and store it in an index-based arena. No recursion (CMP-001)
-- [ ] T-124 Support `REDEFINES`, including redefinition of groups (CMP-001)
-- [ ] T-125 Support fixed `OCCURS`, including nested tables (CMP-001)
+- [x] T-120 Tokenize fixed and free format copybook source: sequence and indicator columns, comment and debug lines, inline comments, literals, separator periods. Continuation lines are refused (CMP-001) — done 2026-12-25
+- [x] T-121 Parse data description entries: level numbers, names, `FILLER`, `PIC`, `USAGE`, `SIGN`, `OCCURS`, `REDEFINES`, `VALUE`, and levels 77 and 88. Level 66 is refused (CMP-001) — done 2026-12-25
+- [x] T-122 Expand picture strings into category, digits, scale and length, including `S`, `V`, editing symbols and repeat counts. `P` and `E` are refused (CMP-001) — done 2026-12-25
+- [x] T-123 Build the layout tree iteratively with a level stack and store it in an index-based arena. No recursion (CMP-001) — done 2026-12-25
+- [x] T-124 Support `REDEFINES`, including redefinition of groups and records (CMP-001) — done 2026-12-25
+- [x] T-125 Support fixed `OCCURS`, including nested tables (CMP-001) — done 2026-12-25
 - [ ] T-126 Support `OCCURS DEPENDING ON` with per-record length resolution (CMP-001)
-- [ ] T-127 Compute offsets and lengths with checked arithmetic under explicit limits: depth, field count, record length (CMP-001)
+- [x] T-127 Compute offsets and lengths with checked arithmetic under explicit limits: source size, entry count, digits, record length (CMP-001) — done 2026-12-25
 - [ ] T-128 Report unsupported clauses explicitly and count the affected bytes as unparsed. Never skip silently (CMP-023, R10)
 - [ ] T-129 Pass a public copybook test corpus and add a parser fuzz target (CMP-001 acceptance, PRD section 18)
-- [ ] T-130 Publish the supported copybook subset in `docs/` (R10)
+- [x] T-130 Publish the supported copybook subset in `docs/copybook-reference.md` (R10) — done 2026-12-25
+- [x] T-134 Parse `OCCURS DEPENDING ON` and reserve storage for the maximum count, keeping the controlling field name (CMP-001) — done 2026-12-25
+- [x] T-135 Refuse every construct that would change offsets unpredictably with a line-numbered error that carries no copybook text (CMP-001, R10) — done 2026-12-25
+- [ ] T-131 Support continuation lines for literals in fixed format (CMP-001)
+- [ ] T-132 Support level 66 `RENAMES` (CMP-001)
+- [ ] T-133 Support `P` scaling positions in numeric pictures (CMP-001) `[z/OS]`
+- [ ] T-136 Support `SYNCHRONIZED` and compute slack bytes as the z/OS compiler does (CMP-001) `[z/OS]`
 
 ### Records and import
 

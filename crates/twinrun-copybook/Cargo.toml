@@ -1,0 +1,12 @@
+[package]
+name = "twinrun-copybook"
+description = "Deterministic COBOL copybook parser that resolves record layouts without recursion"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -44,13 +44,13 @@ This matrix lists every numbered requirement in the [PRD](prd.md), the component
 
 | Status | Requirements |
 | --- | --- |
-| Not started | 149 |
-| Partial | 3 |
+| Not started | 148 |
+| Partial | 4 |
 | Foundation only | 1 |
 | Met at decoder level | 2 |
 | Started | 1 |
 
-Phase 1 has delivered the numeric and text decoders only. No requirement is `Done` yet, because none is exercised end to end through the product.
+Phase 1 has delivered the decoders and the copybook parser. No requirement is `Done` yet, because none is exercised end to end through the product.
 
 ## CAP: Capture (PRD 9.1)
 
@@ -135,7 +135,7 @@ Phase 1 has delivered the numeric and text decoders only. No requirement is `Don
 
 | ID | Priority | Phase | Requirement | Acceptance criterion | Component | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CMP-001 | P0 | 1 | Parse COBOL copybooks, including REDEFINES, OCCURS, OCCURS DEPENDING ON, and nested groups | The parser passes a public copybook test corpus and the customer's own copybooks | Copybook parser (planned `twinrun-copybook`) | Not started |  |
+| CMP-001 | P0 | 1 | Parse COBOL copybooks, including REDEFINES, OCCURS, OCCURS DEPENDING ON, and nested groups | The parser passes a public copybook test corpus and the customer's own copybooks | `twinrun-copybook` | Partial | Layouts with `REDEFINES`, nested `OCCURS`, `OCCURS DEPENDING ON` (maximum size) and nested groups resolve exactly in `tests/layout.rs`. Open: public corpus (T-129), per-record `DEPENDING ON` (T-126), the constructs listed in `docs/copybook-reference.md` section 14 |
 | CMP-002 | P0 | 1 | Decode EBCDIC code pages, including at least CP037, CP1047, CP500 and CP1140 | Round-trip of all code points in each supported page | `twinrun-codec` | Met at decoder level | `ebcdic::tests::every_byte_round_trips_in_every_page` covers CP037, CP500, CP1047, CP1140 |
 | CMP-003 | P0 | 1 | Decode numeric storage formats: zoned decimal, packed decimal (COMP-3), binary (COMP, COMP-4, COMP-5), and floating point (COMP-1, COMP-2) | Decoded values match a reference implementation on a generated corpus | `twinrun-codec` | Partial | Zoned, packed and binary in both byte orders decode with tests in `packed`, `zoned`, `binary`. Open: COMP-1, COMP-2, sign variants, reference-corpus check (T-104 to T-107) |
 | CMP-004 | P0 | 1 | Typed comparison: values are compared as numbers, dates, strings or bytes according to their declared type | `00012.50` in a legacy file equals `12.5` in a JSON response when both map to the same decimal field | `twinrun-codec`, comparison engine | Partial | `decimal::tests::equal_numbers_are_structurally_equal` proves the decimal example. Open: date, string and byte typing |
