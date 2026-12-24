@@ -464,3 +464,24 @@ fn reused_buffers_leave_no_residue() -> TestResult {
     assert_eq!(record.cells().first(), Some(&Cell::Number(expected)));
     Ok(())
 }
+
+/// Guards CMP-023: a decoded record keeps its raw bytes for byte-wise comparison.
+/// The reader decodes each record with its plan and stops cleanly at the end.
+#[test]
+fn decoding_reader_keeps_raw_bytes() -> TestResult {
+    let (layout, plan) = compile("01 R. 05 N PIC N(1). 05 X PIC X.", &zos())?;
+    let mut bytes = vec![0x00, 0x41];
+    bytes.extend(text("A", 1)?);
+    bytes.extend([0x00, 0x42]);
+    bytes.extend(text("B", 1)?);
+    let mut reader = twinrun_record::DecodingReader::new(Cursor::new(bytes), &plan)?;
+    let mut record = DecodedRecord::new();
+    assert!(reader.next_into(&mut record)?);
+    assert_eq!(record.raw().get(..2), Some(&[0x00, 0x41][..]));
+    assert_eq!(render(&layout, &plan, &record), ["N=unparsed", "X='A'"]);
+    assert!(reader.next_into(&mut record)?);
+    assert_eq!(record.raw().get(..2), Some(&[0x00, 0x42][..]));
+    assert!(!reader.next_into(&mut record)?);
+    assert_eq!(reader.records_read(), 2);
+    Ok(())
+}

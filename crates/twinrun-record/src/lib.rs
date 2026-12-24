@@ -9,4 +9,4 @@ mod reader;
 pub use decode::{Cell, CellError, DecodedRecord};
 pub use error::{PlanError, PlanErrorKind, ReadError, RecordError};
 pub use plan::{ByteCoverage, Decoder, MAX_SLOTS, Options, Plan, Scope, Slot};
-pub use reader::FixedRecords;
+pub use reader::{DecodingReader, FixedRecords, StreamError};

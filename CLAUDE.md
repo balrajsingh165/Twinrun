@@ -1,6 +1,6 @@
 # Twinrun: working agreement for Claude Code
 
-Twinrun is an independent behavioral-equivalence verifier for legacy system migrations. It compares what a legacy system produced with what its replacement produces, field by field, and turns the result into signed evidence. The product is pre-release. Phase 1 (Twinrun Compare) is in progress: the decoders, the copybook parser and record decoding exist; comparison does not.
+Twinrun is an independent behavioral-equivalence verifier for legacy system migrations. It compares what a legacy system produced with what its replacement produces, field by field, and turns the result into signed evidence. The product is pre-release. Phase 1 (Twinrun Compare) is in progress: the decoders, the copybook parser, record decoding and key-aligned comparison exist; rules files, triage, evidence and the command line do not.
 
 Read these before changing anything:
 
@@ -35,6 +35,7 @@ One-time setup: `rustup` (the toolchain is pinned in `rust-toolchain.toml`), `ca
 | `crates/twinrun-codec` | EBCDIC, packed decimal, zoned decimal and binary decoders, exact tolerance checks. Zero dependencies |
 | `crates/twinrun-copybook` | Copybook parser: source to resolved layout. Zero dependencies |
 | `crates/twinrun-record` | Decoding plans and fixed-length record reading. Depends only on the two crates above |
+| `crates/twinrun-compare` | Merge join by key, field comparison, control totals |
 | `crates/twinrun-codec/src/ebcdic/tables.rs` | Generated. Never edit by hand |
 | `tools/verify.py` | The quality gate. CI runs exactly this |
 | `tools/policy_check.py` | Enforces the no-comment and docstring rules |

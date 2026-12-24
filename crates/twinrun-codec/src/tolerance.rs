@@ -65,6 +65,12 @@ impl Decimal {
         Self::new(result.negative, magnitude, scale)
     }
 
+    /// Returns `self + other` exactly, at the larger of the two scales.
+    /// Fails with `Overflow` when the result does not fit the 128-bit magnitude.
+    pub fn checked_add(self, other: Self) -> Result<Self, DecodeError> {
+        self.difference(other.negate())
+    }
+
     /// Reports whether the values differ by at most `tolerance` in absolute terms.
     /// Fails with `NegativeTolerance` for a bound below zero; exact for every input.
     pub fn within_absolute(self, other: Self, tolerance: Self) -> Result<bool, DecodeError> {
@@ -172,6 +178,20 @@ mod tests {
         assert_eq!(dec("1.5").difference(dec("-2.25")), Ok(dec("3.75")));
         assert_eq!(dec("-2").difference(dec("-5")), Ok(dec("3")));
         assert_eq!(dec("7.10").difference(dec("7.1")), Ok(Decimal::ZERO));
+    }
+
+    /// Guards CMP-018: sums are exact across scales and signs, and negation keeps zero canonical.
+    /// Control totals depend on exact addition.
+    #[test]
+    fn addition_and_negation_are_exact() {
+        assert_eq!(dec("825.13").checked_add(dec("0.87")), Ok(dec("826")));
+        assert_eq!(dec("-1.5").checked_add(dec("1.25")), Ok(dec("-0.25")));
+        assert_eq!(dec("0.1").checked_add(dec("0.2")), Ok(dec("0.3")));
+        assert_eq!(dec("12.5").negate(), dec("-12.5"));
+        assert_eq!(Decimal::ZERO.negate(), Decimal::ZERO);
+        assert!(!Decimal::ZERO.negate().is_negative());
+        let huge = Decimal::new(false, u128::MAX, 0).expect("scale zero is valid");
+        assert_eq!(huge.checked_add(dec("1")), Err(DecodeError::Overflow));
     }
 
     /// Guards CMP-008: extreme scales are compared exactly or rejected, never rounded.

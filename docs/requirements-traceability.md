@@ -8,7 +8,7 @@ This matrix lists every numbered requirement in the [PRD](prd.md), the component
 - **A requirement is `Done` only when its acceptance criterion is proven by an automated test** that runs in the quality gate. Name that test in the Evidence column.
 - **Every test docstring names the requirement it guards** (for example `Guards CMP-003`). Search the code for an ID to find its tests.
 - **Work is planned in [`todo.md`](../todo.md).** Each todo item names the requirement IDs it advances.
-- **Status values:** `Not started`, `Foundation only` (supporting code exists, the criterion is not yet testable), `Partial` (some of the criterion is proven), `Met at decoder level` (proven for the library, not yet through the product), `Done`.
+- **Status values:** `Not started`, `Foundation only` (supporting code exists, the criterion is not yet testable), `Partial` (some of the criterion is proven), `Met at decoder level` or `Met at library level` (proven for the library, not yet through the product), `Done`.
 
 ## Priority and phase
 
@@ -44,13 +44,13 @@ This matrix lists every numbered requirement in the [PRD](prd.md), the component
 
 | Status | Requirements |
 | --- | --- |
-| Not started | 146 |
-| Partial | 6 |
-| Foundation only | 1 |
-| Met at decoder level | 2 |
+| Not started | 142 |
+| Partial | 9 |
+| Met at library level | 3 |
+| Met at decoder level | 1 |
 | Started | 1 |
 
-Phase 1 has delivered the decoders, the copybook parser and record decoding. No requirement is `Done` yet, because none is exercised end to end through the product.
+Phase 1 has delivered the decoders, the copybook parser, record decoding and key-aligned comparison. No requirement is `Done` yet, because none is exercised end to end through the product.
 
 ## CAP: Capture (PRD 9.1)
 
@@ -138,26 +138,26 @@ Phase 1 has delivered the decoders, the copybook parser and record decoding. No 
 | CMP-001 | P0 | 1 | Parse COBOL copybooks, including REDEFINES, OCCURS, OCCURS DEPENDING ON, and nested groups | The parser passes a public copybook test corpus and the customer's own copybooks | `twinrun-copybook` | Partial | Layouts with `REDEFINES`, nested `OCCURS`, `OCCURS DEPENDING ON` (maximum size) and nested groups resolve exactly in `tests/layout.rs`. Open: public corpus (T-129), per-record `DEPENDING ON` (T-126), the constructs listed in `docs/copybook-reference.md` section 14 |
 | CMP-002 | P0 | 1 | Decode EBCDIC code pages, including at least CP037, CP1047, CP500 and CP1140 | Round-trip of all code points in each supported page | `twinrun-codec` | Met at decoder level | `ebcdic::tests::every_byte_round_trips_in_every_page` covers CP037, CP500, CP1047, CP1140 |
 | CMP-003 | P0 | 1 | Decode numeric storage formats: zoned decimal, packed decimal (COMP-3), binary (COMP, COMP-4, COMP-5), and floating point (COMP-1, COMP-2) | Decoded values match a reference implementation on a generated corpus | `twinrun-codec`, `twinrun-record` | Partial | Zoned in all four EBCDIC sign positions, packed and binary in both byte orders decode, alone and through a layout (`zoned_sign`, `packed`, `binary`, `tests/records.rs`). Open: COMP-1, COMP-2, ASCII overpunch, strict signs, reference corpus (T-104, T-106, T-107, T-112) |
-| CMP-004 | P0 | 1 | Typed comparison: values are compared as numbers, dates, strings or bytes according to their declared type | `00012.50` in a legacy file equals `12.5` in a JSON response when both map to the same decimal field | `twinrun-codec`, comparison engine | Partial | `decimal::tests::equal_numbers_are_structurally_equal` proves the decimal example. Open: date, string and byte typing |
-| CMP-005 | P0 | 1 | Record alignment by declared business key, with detection of missing, extra and duplicate records | A run reports counts of matched, missing, extra and duplicate records | Comparison engine | Not started |  |
+| CMP-004 | P0 | 1 | Typed comparison: values are compared as numbers, dates, strings or bytes according to their declared type | `00012.50` in a legacy file equals `12.5` in a JSON response when both map to the same decimal field | `twinrun-codec`, `twinrun-compare` | Partial | `decimal::tests::equal_numbers_are_structurally_equal`; numbers, text and bytes compared by type in `tests/compare.rs`. Open: dates (T-149) and cross-format typing (T-165) |
+| CMP-005 | P0 | 1 | Record alignment by declared business key, with detection of missing, extra and duplicate records | A run reports counts of matched, missing, extra and duplicate records | `twinrun-compare` | Met at library level | Streaming merge join counts matched, missing, extra and duplicate records (`missing_and_extra_records`, `duplicate_and_invalid_keys_are_reported`); unsorted input stops the run. Unsorted inputs need T-162 |
 | CMP-006 | P0 | 1 | Order-insensitive comparison where order is not part of the contract | Two files with the same records in different order compare as equal when the rule is set | Comparison engine | Not started |  |
 | CMP-007 | P0 | 1 | Multi-record-type files, with layout chosen by a discriminator field | Header, detail and trailer records are each parsed with the correct layout | Comparison engine | Not started |  |
-| CMP-008 | P0 | 1 | Numeric tolerance rules, absolute and relative, per field | A tolerance of 0.01 passes a difference of 0.005 and fails 0.02 | `twinrun-codec`, comparison engine | Met at decoder level | `tolerance::tests::absolute_tolerance_matches_the_acceptance_example`. Per-field rule wiring is T-181 |
+| CMP-008 | P0 | 1 | Numeric tolerance rules, absolute and relative, per field | A tolerance of 0.01 passes a difference of 0.005 and fails 0.02 | `twinrun-codec`, `twinrun-compare` | Met at library level | `tolerance::tests::absolute_tolerance_matches_the_acceptance_example`; per-field absolute tolerance in `tolerance_applies_per_field`. Relative tolerance per field and YAML rules are T-201 |
 | CMP-009 | P1 | 2 to 3 | Rounding-mode analysis: when values differ within one unit of last place, report the likely rounding mode on each side | Half-up versus half-even differences are labelled as such | Comparison engine | Not started |  |
 | CMP-010 | P0 | 1 | Date and time normalization across formats and time zones | `2026-12-13`, `20261213` and Julian `2026347` compare as equal for a date field | Comparison engine | Not started |  |
 | CMP-011 | P0 | 1 | String normalization options: trailing spaces, padding, case, null versus spaces versus low-values | Each option can be enabled per field and is recorded in the result | Comparison engine | Not started |  |
 | CMP-012 | P0 | 1 | Structured-format comparison for JSON, XML, CSV and fixed-width, including cross-format comparison | A fixed-width legacy response is compared with a JSON target response through a mapping | Comparison engine | Not started |  |
 | CMP-013 | P1 | 2 to 3 | Database-change comparison: the set of inserts, updates and deletes on the target equals the mapped set on the legacy system | An update to an unexpected column is reported | Comparison engine | Not started |  |
-| CMP-014 | P0 | 1 | End-state comparison for batch: full table or file comparison after the job | Row-level differences are reported with keys | Comparison engine | Not started |  |
+| CMP-014 | P0 | 1 | End-state comparison for batch: full table or file comparison after the job | Row-level differences are reported with keys | `twinrun-compare` | Partial | Whole-file comparison with row differences reported by key (`field_differences_carry_both_values`). Tables need database unloads (T-148) |
 | CMP-015 | P1 | 2 to 3 | Outbound-message comparison, including count, order where relevant, destination and payload | A missing downstream notification is reported | Comparison engine | Not started |  |
-| CMP-016 | P0 | 1 | Return codes, abends, error messages and exception paths are compared, not only successful outputs | A legacy rejection that the target accepts is reported as a difference | Comparison engine | Not started |  |
+| CMP-016 | P0 | 1 | Return codes, abends, error messages and exception paths are compared, not only successful outputs | A legacy rejection that the target accepts is reported as a difference | `twinrun-record`, `twinrun-compare` | Partial | A value that decodes on one side only is a difference (`invalid_values_are_compared`). Return codes and abends need job context (T-182) |
 | CMP-017 | P1 | 2 to 3 | Report and print-file comparison with layout awareness (page headers, carriage control, totals) | A report differing only in page-break position is classed separately from one differing in totals | Comparison engine | Not started |  |
-| CMP-018 | P0 | 1 | Aggregate and control-total comparison (counts, sums, hash totals) as a fast first pass | Control totals are produced in under one minute per GB on the reference machine [T] | Comparison engine | Not started |  |
+| CMP-018 | P0 | 1 | Aggregate and control-total comparison (counts, sums, hash totals) as a fast first pass | Control totals are produced in under one minute per GB on the reference machine [T] | `twinrun-compare` | Partial | Counts, exact sums per numeric field and an order-insensitive hash (`control_totals`). The one-minute-per-GB target is not measured |
 | CMP-019 | P1 | 2 to 3 | Latency comparison per transaction type, reported as distributions | The report shows median and 99th-percentile response time for both sides | Comparison engine | Not started |  |
 | CMP-020 | P1 | 2 to 3 | Scale: compare 1 billion records in a single run using horizontal workers | Linear scaling to at least 32 workers on the reference corpus [T] | Comparison engine | Not started |  |
-| CMP-021 | P0 | 1 | Deterministic results: the same fixtures, rules and target outputs always yield the same result hash | Re-evaluation produces an identical hash | Comparison engine | Foundation only | Canonical decimal text is deterministic (`decimal::tests::display_round_trips`). Result hash not built |
+| CMP-021 | P0 | 1 | Deterministic results: the same fixtures, rules and target outputs always yield the same result hash | Re-evaluation produces an identical hash | `twinrun-compare` | Partial | Identical differences in identical order on every run (`comparison_is_deterministic`, `parsing_is_deterministic`). The result hash is not built (T-186) |
 | CMP-022 | P0 | 1 | Re-evaluation without re-run: new rules can be applied to stored outputs | A rule change re-scores a completed run without contacting the target | Comparison engine | Not started |  |
-| CMP-023 | P0 | 1 | Binary and opaque fields are compared byte-wise and flagged as unparsed | Unparsed bytes are counted in coverage as not semantically verified | `twinrun-record`, comparison engine | Partial | `Plan::coverage` counts unparsed and uncovered bytes (`unparsed_fields_are_counted`). Byte-wise comparison is not built |
+| CMP-023 | P0 | 1 | Binary and opaque fields are compared byte-wise and flagged as unparsed | Unparsed bytes are counted in coverage as not semantically verified | `twinrun-record`, `twinrun-compare` | Met at library level | Unparsed fields compared byte for byte (`unparsed_fields_are_compared_bytewise`) and counted (`unparsed_fields_are_counted`) |
 
 ## RUL: Rules (PRD 9.7)
 

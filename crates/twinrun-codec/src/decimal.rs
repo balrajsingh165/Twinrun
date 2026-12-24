@@ -110,6 +110,17 @@ impl Decimal {
         self.magnitude
     }
 
+    /// Returns the value with its sign reversed.
+    /// Zero stays zero, so canonical form is preserved.
+    #[must_use]
+    pub const fn negate(self) -> Self {
+        Self {
+            negative: !self.negative && self.magnitude != 0,
+            magnitude: self.magnitude,
+            scale: self.scale,
+        }
+    }
+
     /// Returns the number of fractional digits in canonical form.
     /// It can be smaller than the scale the value was built with.
     #[must_use]

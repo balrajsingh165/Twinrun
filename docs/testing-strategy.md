@@ -19,7 +19,7 @@ A verifier that is wrong is worse than none (PRD section 18). Twinrun's own test
 | --- | --- | --- | --- |
 | Unit tests | Each function against examples, boundaries and errors | `cargo test`, in the module under test | Built for `twinrun-codec`: 27 tests |
 | Exhaustive tests | Whole input space where it is small | `cargo test` | Built: all 256 bytes of 4 code pages; all 5-digit packed values with both signs; all 16 sign nibbles |
-| Property-based tests | Invariants over generated inputs | To be chosen in T-300 | Not built |
+| Property tests | Invariants over generated inputs | `cargo test` with a fixed-seed generator in the test, no dependency | Built for comparison: self-comparison yields nothing; every injected mutation is found |
 | Reference-corpus tests | Decoded values equal a COBOL compiler's own output | Open-source COBOL compiler, T-107 | Not built |
 | Fuzzing | No input causes a panic, hang or unbounded allocation | To be chosen in T-110, T-301 | Not built |
 | Integration tests | Copybook plus file through to differences | `cargo test`, `tests/` directories | Not built; nothing to integrate yet |
@@ -38,7 +38,7 @@ From PRD section 18, with the engineering detail added.
 | Decoder correctness | Generate data with an open-source COBOL compiler across every supported clause. Compare decoded values with the compiler's own display output | Zero mismatches over the corpus (CMP-003) | T-107 |
 | Code page correctness | Tables generated from digest-pinned ICU files, cross-checked with CPython codecs, round-trip tested over all bytes | Built. CP1047 has one source only | T-102 done; see [risks](risks.md) E2 |
 | Copybook parser | Public copybook corpus plus the customer's own copybooks. Fuzzing for robustness | Corpus passes; fuzzer finds no panic or hang (CMP-001) | T-129 |
-| Comparison correctness | Property: a dataset compared with itself yields zero differences. Property: every injected mutation is reported, at the right key and field | Both hold over generated datasets | T-300 |
+| Comparison correctness | Property: a dataset compared with itself yields zero differences. Property: every injected mutation is reported, at the right key and field | Both hold over generated datasets | T-300 done 2026-12-25: `identical_inputs_have_no_differences`, `every_injected_mutation_is_found` |
 | Rules | Each rule type has tests for its semantics. Property: adding an `ignore` rule never increases the difference count | RUL-002 | T-201 |
 | Clustering | Reference corpus with five injected defects | Clusters map one to one to defects (TRI-001) | T-240 |
 | Determinism | Run twice in CI; also across Linux and Windows | Identical result hash (CMP-021) | T-303 |
