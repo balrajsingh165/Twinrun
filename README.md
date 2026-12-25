@@ -6,7 +6,7 @@ Twinrun compares what a legacy system produced with what its replacement produce
 
 ## Status
 
-Pre-release. No customers and no releases. Phase 1 (Twinrun Compare) has started.
+Alpha. First release `v0.1.0-alpha` published on 2026-12-26. No customers yet. Phase 1 (Twinrun Compare) is in progress.
 
 | Area | State on 2026-12-25 |
 | --- | --- |

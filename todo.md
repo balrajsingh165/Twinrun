@@ -182,8 +182,8 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [ ] T-283 Package the single-node install (PRD section 10.6)
 - [x] T-287 Release workflow: tagged builds for Linux (static), Windows and macOS with SHA-256 checksums published as a GitHub release — done 2026-12-25
 - [x] T-288 Documentation site for users at docs-twinrun.fortiqo.xyz: download, install, quick start with real terminal images, reference — done 2026-12-25
-- [ ] T-289 Point the DNS name docs-twinrun.fortiqo.xyz at GitHub Pages with a CNAME record and enforce HTTPS `[founder]`
-- [ ] T-290 Publish v0.1.0-alpha: merge to main and push the tag `[founder]`
+- [x] T-289 Point the DNS name docs-twinrun.fortiqo.xyz at GitHub Pages with a CNAME record in Cloudflare and enforce HTTPS — done 2026-12-26
+- [x] T-290 Publish v0.1.0-alpha: merge to main and push the tag; four binaries and checksums released — done 2026-12-26
 - [ ] T-284 Build the minimal web view for runs and clusters (UXI-002, UXI-003)
 - [ ] T-285 Define the REST API with an OpenAPI specification. The web view uses only this API (INT-002)
 
