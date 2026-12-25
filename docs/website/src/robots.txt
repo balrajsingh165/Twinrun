@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://docs-twinrun.fortiqo.xyz/sitemap.xml
