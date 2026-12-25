@@ -1,0 +1,23 @@
+[package]
+name = "twinrun-cli"
+description = "The twinrun command: compare legacy and migrated record files and report clustered differences"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "twinrun"
+path = "src/main.rs"
+
+[dependencies]
+twinrun-codec = { path = "../twinrun-codec" }
+twinrun-compare = { path = "../twinrun-compare" }
+twinrun-copybook = { path = "../twinrun-copybook" }
+twinrun-record = { path = "../twinrun-record" }
+twinrun-triage = { path = "../twinrun-triage" }
+
+[lints]
+workspace = true

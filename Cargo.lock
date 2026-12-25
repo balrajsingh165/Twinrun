@@ -3,6 +3,17 @@
 version = 4
 
 [[package]]
+name = "twinrun-cli"
+version = "0.1.0"
+dependencies = [
+ "twinrun-codec",
+ "twinrun-compare",
+ "twinrun-copybook",
+ "twinrun-record",
+ "twinrun-triage",
+]
+
+[[package]]
 name = "twinrun-codec"
 version = "0.1.0"
 
