@@ -8,7 +8,7 @@ use twinrun_record::StreamError;
 
 /// Which input a record or error comes from.
 /// Legacy is the system being replaced; target is its replacement.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Side {
     /// The legacy system's output.
     Legacy,

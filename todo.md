@@ -156,8 +156,8 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 
 ### Triage
 
-- [ ] T-240 Cluster differences by field and difference pattern (TRI-001)
-- [ ] T-241 Show count, first seen and example records for each cluster (TRI-002)
+- [x] T-240 Cluster differences by field and difference pattern (TRI-001) — done 2026-12-25
+- [x] T-241 Show count, first seen and example records for each cluster (TRI-002) — done 2026-12-25
 - [ ] T-242 Produce the side-by-side record view: decoded names, highlighted differences, raw bytes on demand (TRI-004)
 - [ ] T-243 Classify clusters with exactly one status at a time (TRI-005)
 - [ ] T-244 Reopen a resolved cluster that reappears instead of creating a new one (TRI-009)

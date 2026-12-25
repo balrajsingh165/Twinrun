@@ -6,7 +6,7 @@ use core::fmt;
 
 /// Reason a field could not be decoded or encoded.
 /// Variants hold plain data so callers can count and group them without allocation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum DecodeError {
     /// The field contained no bytes.

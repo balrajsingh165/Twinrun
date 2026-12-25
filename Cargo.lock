@@ -26,3 +26,13 @@ dependencies = [
  "twinrun-codec",
  "twinrun-copybook",
 ]
+
+[[package]]
+name = "twinrun-triage"
+version = "0.1.0"
+dependencies = [
+ "twinrun-codec",
+ "twinrun-compare",
+ "twinrun-copybook",
+ "twinrun-record",
+]

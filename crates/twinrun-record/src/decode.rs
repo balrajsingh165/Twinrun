@@ -10,7 +10,7 @@ use crate::plan::{Decoder, Guard, Plan, Slot};
 
 /// Why a cell holds no value.
 /// Field-level problems stay in their cell so the rest of the record is still compared.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum CellError {
     /// The bytes could not be decoded as the layout declares.
