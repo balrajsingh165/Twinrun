@@ -16,7 +16,7 @@ Pre-release. No customers and no releases. Phase 1 (Twinrun Compare) has started
 | Record decoding `twinrun-record` | Working and tested: fixed-length streaming, one definition per `REDEFINES` area, `DEPENDING ON` presence, typed cells. See [`docs/record-reference.md`](docs/record-reference.md) |
 | Comparison `twinrun-compare` | Working and tested: merge join by key, missing, extra and duplicate records, typed field comparison, tolerance, control totals. See [`docs/compare-reference.md`](docs/compare-reference.md) |
 | Rules files, triage, evidence, command-line tool | Not started. See [`todo.md`](todo.md) |
-| CI | Workflow authored, not yet run on GitHub |
+| CI | Runs the full quality gate on Ubuntu and Windows for every pull request; `main` is protected and requires it |
 
 ## Quick start
 

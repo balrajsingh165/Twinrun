@@ -125,6 +125,7 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [ ] T-160 Define the mapping file model, publish its schema and validate files against it (PRD section 12.4)
 - [x] T-161 Align records by business key with a streaming merge join when inputs are sorted, stopping on out-of-order input (CMP-005) — done 2026-12-25
 - [ ] T-162 Align unsorted inputs under a fixed memory bound with an external sort or partitioned hash join (CMP-005, PRD section 10.4)
+- [x] T-192 Align inputs sorted in EBCDIC collating order, as files sorted on z/OS are (CMP-005) — done 2026-12-25
 - [x] T-163 Detect and count matched, missing, extra and duplicate records, and records with undecodable keys (CMP-005) — done 2026-12-25
 - [ ] T-164 Compare order-insensitively when order is not part of the contract (CMP-006)
 - [ ] T-165 Compare across formats through a mapping: fixed-width against JSON (CMP-012)

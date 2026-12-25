@@ -53,7 +53,14 @@ Each side remembers its previous key, so order is checked on every record, not a
 | A key equal to the previous key | `DuplicateKey(side)`. The record is reported and skipped, never paired arbitrarily |
 | A key that cannot be decoded | `InvalidKey(side)`. The record is reported and skipped; order checking continues from the last good key |
 
-**Key order.** Numbers order numerically and text by Unicode scalar value; numbers sort before text; composite keys compare left to right. Legacy files sorted on z/OS are in EBCDIC collating order, where letters sort before digits. A text key that mixes letters and digits will therefore be reported as `Unsorted` on EBCDIC-sorted input. That is deliberate. The alternatives, an EBCDIC-aware ordering option and alignment of unsorted input, are T-162.
+**Key order.** Numbers order numerically and sort before text; composite keys compare left to right. Text orders according to `with_key_order`:
+
+| `KeyOrder` | Text sorts by | Use for |
+| --- | --- | --- |
+| `Unicode` (default) | Unicode scalar value, the same as ASCII byte order for ASCII text | Files sorted on ASCII or Unicode platforms |
+| `Collating(code_page)` | The byte each character has in that EBCDIC code page | Files sorted on z/OS, where lower case sorts before upper case and letters before digits |
+
+Both inputs of a merge join must be sorted in the same order. If the legacy file was sorted on z/OS and the target file on an ASCII platform, their orders differ and the run stops with `Unsorted`: such inputs need alignment of unsorted data (T-162). Characters a collating page lacks sort after all characters it has, by scalar value, so the order stays total and deterministic.
 
 ### Keys
 
@@ -141,20 +148,20 @@ The same inputs and configuration always produce the same differences in the sam
 
 ## 9. Tests
 
-15 tests in `crates/twinrun-compare/tests/compare.rs`, each naming the requirement it guards. They include both properties PRD section 18 requires of the comparison engine:
+16 tests in `crates/twinrun-compare/tests/compare.rs`, each naming the requirement it guards. They include both properties PRD section 18 requires of the comparison engine:
 
 | Property | Test |
 | --- | --- |
 | A dataset compared with itself yields zero differences | `identical_inputs_have_no_differences`: 500 generated records |
 | Every injected mutation is found, at the right record and field | `every_injected_mutation_is_found`: 30 single-byte mutations across the name, amount and timestamp fields |
 
-The others cover missing and extra records, field differences with both values, tolerance, ignored fields, duplicate and invalid keys, unsorted input, one-sided and two-sided decoding failures, byte-wise comparison, `DEPENDING ON` presence, composite keys, configuration errors and control totals. Generated data comes from a fixed-seed generator, so every run is identical.
+The others cover missing and extra records, field differences with both values, tolerance, ignored fields, duplicate and invalid keys, unsorted input, one-sided and two-sided decoding failures, byte-wise comparison, `DEPENDING ON` presence, composite keys, EBCDIC collating order, configuration errors and control totals. Generated data comes from a fixed-seed generator, so every run is identical.
 
 ## 10. Not yet supported
 
 | Item | Todo |
 | --- | --- |
-| Unsorted inputs and EBCDIC collating order | T-162 |
+| Unsorted inputs, or inputs sorted in different orders | T-162 |
 | Order-insensitive comparison without a key | T-164 |
 | Cross-format comparison through a mapping | T-165 |
 | Dates and string normalization | T-149, T-150, T-180 |
