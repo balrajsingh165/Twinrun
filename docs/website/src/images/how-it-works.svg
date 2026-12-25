@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" role="img" aria-label="How Twinrun works: a copybook and two record files go into twinrun compare, which produces clusters, a report and an exit code">
+<rect width="860" height="300" rx="12" fill="#f6f8fa"/>
+<g font-family="sans-serif" font-size="14" fill="#1f2328">
+<rect x="24" y="30" width="200" height="64" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="124" y="57" text-anchor="middle" font-weight="700">Copybook</text>
+<text x="124" y="78" text-anchor="middle" fill="#57606a">record layout (.cpy)</text>
+<rect x="24" y="118" width="200" height="64" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="124" y="145" text-anchor="middle" font-weight="700">Legacy output</text>
+<text x="124" y="166" text-anchor="middle" fill="#57606a">from the mainframe</text>
+<rect x="24" y="206" width="200" height="64" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="124" y="233" text-anchor="middle" font-weight="700">Target output</text>
+<text x="124" y="254" text-anchor="middle" fill="#57606a">from the migrated system</text>
+<rect x="320" y="92" width="220" height="116" rx="10" fill="#0d1117"/>
+<text x="430" y="128" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">twinrun compare</text>
+<text x="430" y="154" text-anchor="middle" fill="#8b949e" font-size="13">decode EBCDIC and COMP-3</text>
+<text x="430" y="174" text-anchor="middle" fill="#8b949e" font-size="13">align by key, compare fields</text>
+<text x="430" y="194" text-anchor="middle" fill="#8b949e" font-size="13">cluster differences</text>
+<rect x="636" y="30" width="200" height="64" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="736" y="57" text-anchor="middle" font-weight="700">Clusters</text>
+<text x="736" y="78" text-anchor="middle" fill="#57606a">likely causes, with examples</text>
+<rect x="636" y="118" width="200" height="64" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="736" y="145" text-anchor="middle" font-weight="700">Report</text>
+<text x="736" y="166" text-anchor="middle" fill="#57606a">text or JSON, limitations</text>
+<rect x="636" y="206" width="200" height="64" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="736" y="233" text-anchor="middle" font-weight="700">Exit code</text>
+<text x="736" y="254" text-anchor="middle" fill="#57606a">blocks the merge in CI</text>
+</g>
+<g stroke="#57606a" stroke-width="2" fill="none">
+<path d="M224 62 C 280 62, 270 120, 320 130"/>
+<path d="M224 150 L 320 150"/>
+<path d="M224 238 C 280 238, 270 180, 320 170"/>
+<path d="M540 130 C 590 120, 580 62, 636 62"/>
+<path d="M540 150 L 636 150"/>
+<path d="M540 170 C 590 180, 580 238, 636 238"/>
+</g>
+<g fill="#57606a">
+<path d="M320 130 l -10 -6 l 2 10 z"/>
+<path d="M320 150 l -10 -5 l 0 10 z"/>
+<path d="M320 170 l -10 6 l 2 -10 z"/>
+<path d="M636 62 l -10 -5 l 0 10 z"/>
+<path d="M636 150 l -10 -5 l 0 10 z"/>
+<path d="M636 238 l -10 -5 l 0 10 z"/>
+</g>
+</svg>

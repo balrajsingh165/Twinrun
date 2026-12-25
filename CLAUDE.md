@@ -24,6 +24,8 @@ Run everything from the repository root.
 | Source policy only | `python tools/policy_check.py` |
 | Decoder throughput | `cargo run --release --locked --example throughput -p twinrun-codec` |
 | Record decoding throughput | `cargo run --release --locked --example record_throughput -p twinrun-record` |
+| Build the documentation site | `mdbook build docs/website` (mdBook 0.5.4) |
+| Regenerate site images from the real binary | `python tools/render_terminal.py --binary target/release/twinrun --out docs/website/src/images` |
 | Regenerate code page tables | `python tools/gen_codepages.py --ucm-dir <dir of pinned ICU .ucm files>` |
 
 One-time setup: `rustup` (the toolchain is pinned in `rust-toolchain.toml`), `cargo install cargo-deny --version 0.22.3 --locked`, `python -m pip install ruff==0.17.7`. Details are in [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
@@ -43,6 +45,8 @@ One-time setup: `rustup` (the toolchain is pinned in `rust-toolchain.toml`), `ca
 | `tools/policy_check.py` | Enforces the no-comment and docstring rules |
 | `tools/gen_codepages.py` | Generates the code page tables from digest-pinned ICU files |
 | `docs/` | All project documentation, including `docs/security/` and `docs/adr/` |
+| `docs/website/` | The user documentation site (mdBook), published to docs-twinrun.fortiqo.xyz |
+| `.github/workflows/release.yml` | Builds and publishes binaries when a `v*` tag is pushed |
 | `todo.md` | Every task, open and done |
 
 ## todo.md protocol

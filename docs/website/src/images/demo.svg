@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="901" height="243" viewBox="0 0 901 243" role="img" aria-label="Create demo files">
+<rect width="901" height="243" rx="10" fill="#0d1117"/>
+<rect width="901" height="36" rx="10" fill="#161b22"/>
+<rect y="26" width="901" height="10" fill="#161b22"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="18" r="6" fill="#febc2e"/>
+<circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text x="450.5" y="23" fill="#8b949e" text-anchor="middle" font-family="sans-serif" font-size="13">Create demo files</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<text x="18" y="54" fill="#e6edf3" font-weight="700" xml:space="preserve">$ twinrun demo twinrun-demo</text>
+<text x="18" y="74" fill="#c9d1d9" font-weight="400" xml:space="preserve">Wrote twinrun-demo/ACCOUNT.cpy, twinrun-demo/legacy.dat (1000 records) and twinrun-demo/target.dat (942</text>
+<text x="18" y="94" fill="#c9d1d9" font-weight="400" xml:space="preserve">    records).</text>
+<text x="18" y="114" fill="#c9d1d9" font-weight="400" xml:space="preserve"></text>
+<text x="18" y="134" fill="#c9d1d9" font-weight="400" xml:space="preserve">Try:</text>
+<text x="18" y="154" fill="#c9d1d9" font-weight="400" xml:space="preserve">  twinrun layout --copybook twinrun-demo/ACCOUNT.cpy</text>
+<text x="18" y="174" fill="#c9d1d9" font-weight="400" xml:space="preserve">twinrun compare --copybook twinrun-demo/ACCOUNT.cpy --legacy twinrun-demo/legacy.dat --target</text>
+<text x="18" y="194" fill="#c9d1d9" font-weight="400" xml:space="preserve">      twinrun-demo/target.dat --key ACCT-ID --codepage CP037 --byte-order big --ignore RUN-STAMP</text>
+<text x="18" y="214" fill="#8b949e" font-weight="400" xml:space="preserve">exit code 0</text>
+</g>
+</svg>

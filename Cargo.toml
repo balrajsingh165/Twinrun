@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/twinrun-codec", "crates/twinrun-copybook", "crates/twinrun-record", "crates/twinrun-compare", "crates/twinrun-triage", "crates/twinrun-cli"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.0-alpha"
 edition = "2024"
 rust-version = "1.100"
 license = "Apache-2.0"

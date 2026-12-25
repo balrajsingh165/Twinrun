@@ -42,6 +42,10 @@ assert_eq!(amount.to_string(), "-123.45");
 assert_eq!(CodePage::Cp037.decode(&[0xC8, 0xC5, 0xD3, 0xD3, 0xD6]), "HELLO");
 ```
 
+## Download and user guide
+
+Prebuilt `twinrun` binaries and the setup guide: **https://docs-twinrun.fortiqo.xyz**
+
 ## Documentation
 
 | Document | Read it when you need |
