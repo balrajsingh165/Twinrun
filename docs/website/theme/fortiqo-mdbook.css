@@ -1,0 +1,148 @@
+/* Fortiqo theme for mdBook sites. Source: fortiqo-frontend/brand-kit. Pair with fortiqo-bar.css and fortiqo-bar.js. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+.light,
+html:not(.js) {
+  --bg: #faf9f6;
+  --fg: #15130f;
+  --sidebar-bg: #ffffff;
+  --sidebar-fg: #4a453d;
+  --sidebar-non-existant: #a8a196;
+  --sidebar-active: #c2410c;
+  --sidebar-spacer: #e7e3dc;
+  --sidebar-header-border-color: #e7e3dc;
+  --scrollbar: #d5cfc4;
+  --icons: #736d64;
+  --icons-hover: #15130f;
+  --links: #c2410c;
+  --inline-code-color: #15130f;
+  --theme-popup-bg: #ffffff;
+  --theme-popup-border: #e7e3dc;
+  --theme-hover: #f3f1ec;
+  --quote-bg: #fff6ef;
+  --quote-border: #fbbf94;
+  --warning-border: #f2600c;
+  --table-border-color: #e7e3dc;
+  --table-header-bg: #f3f1ec;
+  --table-alternate-bg: #fcfbf9;
+  --searchbar-border-color: #d5cfc4;
+  --searchbar-bg: #ffffff;
+  --searchbar-fg: #15130f;
+  --searchbar-shadow-color: rgba(21, 19, 15, 0.12);
+  --searchresults-header-fg: #736d64;
+  --searchresults-border-color: #e7e3dc;
+  --searchresults-li-bg: #ffffff;
+  --search-mark-bg: #fff0e5;
+  --mono-font: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.content h1,
+.content h2,
+.content h3,
+.menu-title {
+  font-family: "Bricolage Grotesque", "Geist", sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.content h1 {
+  font-weight: 800;
+}
+
+.content h2 {
+  font-weight: 700;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid #e7e3dc;
+}
+
+.content a:hover {
+  color: #f2600c;
+}
+
+.content :not(pre) > code {
+  background: #f3f1ec;
+  border: 1px solid #e7e3dc;
+  border-radius: 6px;
+  padding: 0.05em 0.35em;
+}
+
+.content pre {
+  border: 1px solid #e7e3dc;
+  border-radius: 12px;
+}
+
+.content pre > .buttons {
+  top: 6px;
+}
+
+.light .hljs {
+  background: #f3f1ec;
+  color: #15130f;
+}
+
+.content table {
+  border-radius: 12px;
+}
+
+.content blockquote {
+  border-radius: 0 12px 12px 0;
+}
+
+.menu-bar,
+.menu-bar:hover,
+.menu-bar.bordered {
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.menu-title {
+  font-weight: 700;
+  font-size: 1.9rem;
+}
+
+.sidebar {
+  border-right: 1px solid #e7e3dc;
+}
+
+.chapter li a.active {
+  font-weight: 600;
+}
+
+#mdbook-theme-toggle {
+  display: none;
+}
+
+::selection {
+  background: #f2600c;
+  color: #ffffff;
+}
+
+/* The products bar sits fixed above mdBook's own fixed sidebar and sticky menu bar. */
+.fq-has-bar .fq-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+}
+
+.fq-has-bar body {
+  padding-top: 36px;
+}
+
+.fq-has-bar .sidebar {
+  top: 36px;
+}
+
+.fq-has-bar #mdbook-menu-bar.sticky,
+.fq-has-bar .menu-bar.sticky {
+  top: 36px;
+}
+
+.fq-has-bar #mdbook-menu-bar-hover-placeholder {
+  top: 36px;
+}
