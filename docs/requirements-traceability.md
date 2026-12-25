@@ -44,13 +44,13 @@ This matrix lists every numbered requirement in the [PRD](prd.md), the component
 
 | Status | Requirements |
 | --- | --- |
-| Not started | 142 |
-| Partial | 9 |
-| Met at library level | 3 |
+| Not started | 140 |
+| Partial | 10 |
+| Met at library level | 4 |
 | Met at decoder level | 1 |
 | Started | 1 |
 
-Phase 1 has delivered the decoders, the copybook parser, record decoding and key-aligned comparison. No requirement is `Done` yet, because none is exercised end to end through the product.
+Phase 1 has delivered the decoders, the copybook parser, record decoding, key-aligned comparison and clustering. No requirement is `Done` yet, because none is exercised end to end through the product.
 
 ## CAP: Capture (PRD 9.1)
 
@@ -177,8 +177,8 @@ Phase 1 has delivered the decoders, the copybook parser, record decoding and key
 
 | ID | Priority | Phase | Requirement | Acceptance criterion | Component | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TRI-001 | P0 | 1 | Cluster differences by field, difference pattern, transaction type and input features | On the reference corpus with five injected defects, clusters map one to one to defects | Triage | Not started |  |
-| TRI-002 | P0 | 1 | Each cluster shows count, first seen, example records, and the input conditions that predict it | A cluster page loads in under two seconds [T] | Triage | Not started |  |
+| TRI-001 | P0 | 1 | Cluster differences by field, difference pattern, transaction type and input features | On the reference corpus with five injected defects, clusters map one to one to defects | `twinrun-triage` | Met at library level | `five_defects_make_five_clusters`: five injected defects map one to one onto five clusters. Transaction type and input features need fixture tags (T-147) |
+| TRI-002 | P0 | 1 | Each cluster shows count, first seen, example records, and the input conditions that predict it | A cluster page loads in under two seconds [T] | `twinrun-triage` | Partial | Count, first seen and capped examples per cluster (`clusters_carry_counts_first_sight_and_examples`). Input conditions are T-400; the page-load target needs the web view |
 | TRI-003 | P1 | 2 to 3 | Condition mining: find the input predicate that separates differing from matching records | For an injected defect triggered by `state = 'TX' and amount > 10000`, the predicate is recovered | Triage | Not started |  |
 | TRI-004 | P0 | 1 | Side-by-side record view with decoded field names, raw bytes on demand, and highlighted differences | A user can see the differing field without reading hexadecimal | Triage | Not started |  |
 | TRI-005 | P0 | 1 | Classification of each cluster: defect in target, intended change, environment or data issue, non-determinism, legacy defect preserved or fixed | Every cluster has exactly one status at any time | Triage | Not started |  |

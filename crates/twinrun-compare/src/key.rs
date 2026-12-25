@@ -3,10 +3,44 @@
 
 use core::cmp::Ordering;
 
-use twinrun_codec::Decimal;
+use twinrun_codec::{CodePage, Decimal};
 use twinrun_record::{Cell, DecodedRecord};
 
 use crate::value::Value;
+
+/// Order in which text key components sort.
+/// Both inputs of a merge join must be sorted in the same order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum KeyOrder {
+    /// By Unicode scalar value, which matches ASCII byte order for ASCII text.
+    #[default]
+    Unicode,
+    /// By byte value in the given EBCDIC code page, as a z/OS sort orders it.
+    Collating(CodePage),
+}
+
+/// Sort weight of one character under a collating code page.
+/// Characters the page lacks sort after every character it has, by scalar value.
+fn collating_weight(page: CodePage, character: char) -> (u8, u32) {
+    page.encode_char(character)
+        .map_or((1, u32::from(character)), |byte| (0, u32::from(byte)))
+}
+
+/// Compares two texts under `order`.
+/// Bounded by the shorter text; a prefix sorts before a longer text.
+fn compare_text(left: &str, right: &str, order: KeyOrder) -> Ordering {
+    match order {
+        KeyOrder::Unicode => left.cmp(right),
+        KeyOrder::Collating(page) => left
+            .chars()
+            .map(|character| collating_weight(page, character))
+            .cmp(
+                right
+                    .chars()
+                    .map(|character| collating_weight(page, character)),
+            ),
+    }
+}
 
 /// One component of a key.
 /// Text components refer to the owning buffer's text.
@@ -66,9 +100,9 @@ impl KeyBuffer {
         })
     }
 
-    /// Compares two keys component by component.
+    /// Compares two keys component by component, ordering text by `order`.
     /// A shorter key that is a prefix of a longer one sorts first.
-    pub(crate) fn compare(&self, other: &Self) -> Ordering {
+    pub(crate) fn compare(&self, other: &Self, order: KeyOrder) -> Ordering {
         for (left, right) in self.parts.iter().zip(&other.parts) {
             let order = match (*left, *right) {
                 (Part::Number(a), Part::Number(b)) => a.cmp(&b),
@@ -82,7 +116,8 @@ impl KeyBuffer {
                     },
                 ) => {
                     let a = self.text.get(start..end).unwrap_or_default();
-                    a.cmp(other.text.get(other_start..other_end).unwrap_or_default())
+                    let b = other.text.get(other_start..other_end).unwrap_or_default();
+                    compare_text(a, b, order)
                 }
             };
             if order != Ordering::Equal {

@@ -30,6 +30,7 @@ Nine pillars deliver the answer (PRD section 7.1):
 | `crates/twinrun-copybook` | Built and tested. Copybook source to a resolved layout: types, offsets, sizes, `REDEFINES`, `OCCURS`. See the [copybook reference](copybook-reference.md) |
 | `crates/twinrun-record` | Built and tested. Decoding plans, fixed-length record streaming, typed cells, byte coverage. See the [record reference](record-reference.md) |
 | `crates/twinrun-compare` | Built and tested. Streaming merge join by key, typed field comparison, tolerance and ignore rules, control totals. See the [comparison reference](compare-reference.md) |
+| `crates/twinrun-triage` | Built and tested. Clusters differences by field and pattern: rounding, sign, decimal point, whitespace, case, blank sides. See the [triage reference](triage-reference.md) |
 | Quality gate, source policy checker, code page generator | Built. See [coding standards](coding-standards.md) |
 | Everything else in this document | Not built |
 
@@ -77,6 +78,11 @@ Twinrun/
         totals.rs            control totals
         error.rs             CompareError
       tests/compare.rs       two files in, differences out
+    twinrun-triage/          clustering (built)
+      src/
+        pattern.rs           difference patterns
+        cluster.rs           signatures, clusters, examples
+      tests/clusters.rs      five defects, five clusters
   tools/
     verify.py                the quality gate
     policy_check.py          no-comment and docstring enforcement
@@ -127,7 +133,7 @@ Technology is the PRD's proposal [A] unless the Decision column names an ADR.
 | Service virtualizer | Serve recorded responses for external dependencies | Go | Open |
 | Comparison engine | Align, compare, apply rules, emit differences | Rust on Apache Arrow record batches | Rust: ADR 0001. Arrow: open (T-145) |
 | Difference store | Queryable store of differences and decoded samples | Parquet queried by DuckDB. ClickHouse for very large programs | Open (T-187) |
-| Triage service | Clustering, condition mining, explanations | Python service | Open |
+| Triage service | Clustering, condition mining, explanations | Clustering built in Rust (`twinrun-triage`); Python proposed for condition mining [A] | Clustering built; rest open |
 | Evidence service | Signing, hash-chained audit log, report rendering | Go. Signatures through customer key service | Open |
 | Control plane | API, authentication, authorization, scheduling | Go, PostgreSQL | Open (T-018) |
 | Web interface | Projects, runs, clusters, rules, coverage, readiness | TypeScript and React | Open |

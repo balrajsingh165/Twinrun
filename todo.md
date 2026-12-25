@@ -46,7 +46,7 @@ These apply to 100% of changes. They are not ticked; they are the definition of 
 - [x] T-015 Enable GitHub private vulnerability reporting, secret scanning and push protection (SEC-008) — done 2026-12-13
 - [ ] T-016 Name a security contact and confirm the response targets in `docs/SECURITY.md` `[founder]`
 - [ ] T-017 Decide whether to run the 30-day validation in PRD section 20. This is the decision the PRD asks for `[founder]`
-- [ ] T-018 Decide the language of the Phase 1 command-line tool and control plane. The PRD proposes Go; see ADR 0001 `[founder]`
+- [x] T-018 Decide the language of the Phase 1 command-line tool: Rust, recorded in ADR 0005. The control-plane language stays open — done 2026-12-25
 - [ ] T-019 Engage a z/OS specialist to review PRD sections 9, 10 and 12 and `docs/decoder-reference.md` (R5) `[founder]` `[z/OS]`
 - [ ] T-020 Reconcile PRD priorities with PRD section 15.1. Several P0 requirements are outside the Phase 1 must-have list; see `docs/roadmap.md` `[founder]`
 - [ ] T-021 Decide what is open source and under which licence terms: decoder, comparison engine, verifier (PRD open question 3) `[founder]`
@@ -125,6 +125,7 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 - [ ] T-160 Define the mapping file model, publish its schema and validate files against it (PRD section 12.4)
 - [x] T-161 Align records by business key with a streaming merge join when inputs are sorted, stopping on out-of-order input (CMP-005) — done 2026-12-25
 - [ ] T-162 Align unsorted inputs under a fixed memory bound with an external sort or partitioned hash join (CMP-005, PRD section 10.4)
+- [x] T-192 Align inputs sorted in EBCDIC collating order, as files sorted on z/OS are (CMP-005) — done 2026-12-25
 - [x] T-163 Detect and count matched, missing, extra and duplicate records, and records with undecodable keys (CMP-005) — done 2026-12-25
 - [ ] T-164 Compare order-insensitively when order is not part of the contract (CMP-006)
 - [ ] T-165 Compare across formats through a mapping: fixed-width against JSON (CMP-012)
@@ -155,8 +156,8 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 
 ### Triage
 
-- [ ] T-240 Cluster differences by field and difference pattern (TRI-001)
-- [ ] T-241 Show count, first seen and example records for each cluster (TRI-002)
+- [x] T-240 Cluster differences by field and difference pattern (TRI-001) — done 2026-12-25
+- [x] T-241 Show count, first seen and example records for each cluster (TRI-002) — done 2026-12-25
 - [ ] T-242 Produce the side-by-side record view: decoded names, highlighted differences, raw bytes on demand (TRI-004)
 - [ ] T-243 Classify clusters with exactly one status at a time (TRI-005)
 - [ ] T-244 Reopen a resolved cluster that reappears instead of creating a new one (TRI-009)
@@ -174,10 +175,15 @@ Scope is PRD section 15.1. Exit criteria: two design partners run it on real out
 
 ### Command line, API and web view
 
-- [ ] T-280 Build the command-line tool with the Phase 1 commands of PRD section 13.1 (INT-001)
-- [ ] T-281 Define and document the exit code contract so a failing run blocks a merge (GAT-002)
+- [x] T-286 Build the `twinrun` command with `demo`, `layout` and `compare` on supplied files, text and JSON reports (INT-001) — done 2026-12-25
+- [ ] T-280 Add the remaining Phase 1 commands of PRD section 13.1: project, fixture import, rules preview, clusters, evidence export (INT-001)
+- [x] T-281 Define and document the exit code contract so a failing run blocks a merge (GAT-002) — done 2026-12-25
 - [ ] T-282 Emit the machine-readable result of PRD section 13.3 (INT-007 groundwork)
 - [ ] T-283 Package the single-node install (PRD section 10.6)
+- [x] T-287 Release workflow: tagged builds for Linux (static), Windows and macOS with SHA-256 checksums published as a GitHub release — done 2026-12-25
+- [x] T-288 Documentation site for users at docs-twinrun.fortiqo.xyz: download, install, quick start with real terminal images, reference — done 2026-12-25
+- [ ] T-289 Point the DNS name docs-twinrun.fortiqo.xyz at GitHub Pages with a CNAME record and enforce HTTPS `[founder]`
+- [ ] T-290 Publish v0.1.0-alpha: merge to main and push the tag `[founder]`
 - [ ] T-284 Build the minimal web view for runs and clusters (UXI-002, UXI-003)
 - [ ] T-285 Define the REST API with an OpenAPI specification. The web view uses only this API (INT-002)
 

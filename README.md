@@ -15,8 +15,10 @@ Pre-release. No customers and no releases. Phase 1 (Twinrun Compare) has started
 | Copybook parser `twinrun-copybook` | Working and tested: layouts with `REDEFINES`, nested `OCCURS` and `OCCURS DEPENDING ON` (sized for the maximum). Supported subset in [`docs/copybook-reference.md`](docs/copybook-reference.md) |
 | Record decoding `twinrun-record` | Working and tested: fixed-length streaming, one definition per `REDEFINES` area, `DEPENDING ON` presence, typed cells. See [`docs/record-reference.md`](docs/record-reference.md) |
 | Comparison `twinrun-compare` | Working and tested: merge join by key, missing, extra and duplicate records, typed field comparison, tolerance, control totals. See [`docs/compare-reference.md`](docs/compare-reference.md) |
-| Rules files, triage, evidence, command-line tool | Not started. See [`todo.md`](todo.md) |
-| CI | Workflow authored, not yet run on GitHub |
+| Triage `twinrun-triage` | Working and tested: clusters differences by field and pattern, with counts and examples. See [`docs/triage-reference.md`](docs/triage-reference.md) |
+| Command `twinrun` | Working: `demo`, `layout`, `compare` with text and JSON reports and CI exit codes |
+| Rules files, signed evidence, web view | Not started. See [`todo.md`](todo.md) |
+| CI | Runs the full quality gate on Ubuntu and Windows for every pull request; `main` is protected and requires it |
 
 ## Quick start
 
@@ -39,6 +41,10 @@ let amount = decode_packed(&[0x12, 0x34, 0x5D], 2)?;
 assert_eq!(amount.to_string(), "-123.45");
 assert_eq!(CodePage::Cp037.decode(&[0xC8, 0xC5, 0xD3, 0xD3, 0xD6]), "HELLO");
 ```
+
+## Download and user guide
+
+Prebuilt `twinrun` binaries and the setup guide: **https://docs-twinrun.fortiqo.xyz**
 
 ## Documentation
 

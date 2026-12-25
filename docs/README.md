@@ -33,11 +33,18 @@ Every project document lives in this folder. Only `README.md`, `CLAUDE.md` and `
 | [copybook-reference.md](copybook-reference.md) | Exact behaviour of `twinrun-copybook`: the supported copybook subset, sizes, limits and errors |
 | [record-reference.md](record-reference.md) | Exact behaviour of `twinrun-record`: decoding plans, cells, coverage, streaming, measured throughput |
 | [compare-reference.md](compare-reference.md) | Exact behaviour of `twinrun-compare`: alignment, field comparison, differences, control totals |
+| [triage-reference.md](triage-reference.md) | Exact behaviour of `twinrun-triage`: signatures, patterns, clusters and examples |
 | [data-formats.md](data-formats.md) | Core entities, fixture layout, rule, mapping and policy files |
 | [interfaces.md](interfaces.md) | Command line, REST API, machine-readable result and the Rust library surface |
 | [coding-standards.md](coding-standards.md) | The safety, style, performance and determinism rules, and how each is enforced |
 | [testing-strategy.md](testing-strategy.md) | How Twinrun itself is verified |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, daily workflow, commit and review rules, definition of done |
+
+### User documentation
+
+| Document | Purpose |
+| --- | --- |
+| [website/](website/src/SUMMARY.md) | Sources of the user documentation site at docs-twinrun.fortiqo.xyz: download, install, quick start, reference |
 
 ### Security
 

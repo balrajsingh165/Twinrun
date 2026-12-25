@@ -3,12 +3,23 @@
 version = 4
 
 [[package]]
+name = "twinrun-cli"
+version = "0.1.0-alpha"
+dependencies = [
+ "twinrun-codec",
+ "twinrun-compare",
+ "twinrun-copybook",
+ "twinrun-record",
+ "twinrun-triage",
+]
+
+[[package]]
 name = "twinrun-codec"
-version = "0.1.0"
+version = "0.1.0-alpha"
 
 [[package]]
 name = "twinrun-compare"
-version = "0.1.0"
+version = "0.1.0-alpha"
 dependencies = [
  "twinrun-codec",
  "twinrun-copybook",
@@ -17,12 +28,22 @@ dependencies = [
 
 [[package]]
 name = "twinrun-copybook"
-version = "0.1.0"
+version = "0.1.0-alpha"
 
 [[package]]
 name = "twinrun-record"
-version = "0.1.0"
+version = "0.1.0-alpha"
 dependencies = [
  "twinrun-codec",
  "twinrun-copybook",
+]
+
+[[package]]
+name = "twinrun-triage"
+version = "0.1.0-alpha"
+dependencies = [
+ "twinrun-codec",
+ "twinrun-compare",
+ "twinrun-copybook",
+ "twinrun-record",
 ]

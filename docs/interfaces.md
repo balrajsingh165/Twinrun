@@ -18,7 +18,22 @@ let same: bool = "00012.50".parse::<Decimal>()? == "12.5".parse::<Decimal>()?;
 
 Stability: the crate is version 0.1.0 and unpublished. Its surface can change without notice until the first release.
 
-## 2. Command-line tool (planned)
+## 2. Command-line tool
+
+The `twinrun` binary exists for the commands below marked built (ADR 0005). The others are planned.
+
+### 2.0 Built today
+
+| Command | Purpose |
+| --- | --- |
+| `twinrun demo DIR` | Write a synthetic copybook and two record files with five known defects into a new directory. Never overwrites |
+| `twinrun layout --copybook FILE` | Print every field with offset, size, occurrences and type |
+| `twinrun compare --copybook FILE --legacy FILE --target FILE --key FIELD[,FIELD] --codepage NAME --byte-order big\|little` | Align by key, compare, cluster and report. Options: `--record`, `--source-format`, `--key-order unicode\|ebcdic`, `--tolerance FIELD=AMOUNT`, `--ignore FIELD`, `--select FIELD`, `--output text\|json`, `--examples N`, `--fail-on-limitations` |
+| `twinrun version`, `twinrun help` | Version and usage |
+
+Code page and byte order are required: guessing them would change values. Field names accept the dotted qualified form of the copybook reference; a group name applies a rule to every field inside it.
+
+### 2.0.1 Planned
 
 Every operation is available from the command line. All Phase 1 journeys must be completable without the web interface (INT-001).
 
@@ -52,15 +67,15 @@ From PRD section 13.1.
 | A command that writes never overwrites a fixture, run record or evidence pack | Write-once storage (VLT-003) |
 | `verify` refuses to run against an environment that is not registered as non-production | RPL-012 |
 
-### 2.3 Exit codes (proposed)
+### 2.3 Exit codes
 
-GAT-002 requires that a failing run can block a merge. The PRD does not define the codes. This table is a proposal to be confirmed in T-281, after which it is a compatibility contract.
+GAT-002 requires that a failing run can block a merge. These codes are implemented by `twinrun` (T-281) and are a compatibility contract. A comparison of supplied files always has the uncontrolled-state limitation (SED-007), so a clean run reports `passed with limitations` and exits 0 unless `--fail-on-limitations` is given.
 
 | Code | Meaning | CI should |
 | --- | --- | --- |
-| 0 | Passed with no limitations and no unexplained differences | Pass |
+| 0 | No differences; any limitations are listed in the report | Pass |
 | 1 | Unexplained differences, or a policy gate failed | Fail |
-| 2 | Passed with limitations, when the caller asked for limitations to fail the gate | Fail or warn, by configuration |
+| 2 | No differences but limitations, with `--fail-on-limitations` | Fail or warn, by configuration |
 | 3 | Invalid input: unreadable file, schema violation, unknown version, bad rule | Fail |
 | 4 | Environment or connectivity problem. The verdict is unknown | Fail and retry |
 | 5 | Internal error in Twinrun | Fail and report |

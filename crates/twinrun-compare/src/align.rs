@@ -9,7 +9,7 @@ use twinrun_codec::Decimal;
 use twinrun_record::{DecodedRecord, Decoder, DecodingReader, Plan, StreamError};
 
 use crate::error::{CompareError, Side};
-use crate::key::KeyBuffer;
+use crate::key::{KeyBuffer, KeyOrder};
 use crate::value::{Mismatch, Value, mismatch, view};
 
 /// A source of decoded records, in key order.
@@ -108,6 +108,8 @@ pub struct Comparison<'plan> {
     tolerance: Vec<Option<Decimal>>,
     /// Whether each slot is excluded from comparison.
     ignored: Vec<bool>,
+    /// Order both inputs are sorted in.
+    order: KeyOrder,
 }
 
 impl<'plan> Comparison<'plan> {
@@ -132,6 +134,7 @@ impl<'plan> Comparison<'plan> {
             is_key,
             tolerance: vec![None; count],
             ignored: vec![false; count],
+            order: KeyOrder::Unicode,
         })
     }
 
@@ -153,6 +156,14 @@ impl<'plan> Comparison<'plan> {
             .filter(|_| numeric && !self.is_key.get(slot).copied().unwrap_or(true));
         *entry.ok_or(CompareError::InvalidSlot { slot })? = Some(tolerance);
         Ok(self)
+    }
+
+    /// Declares the order both inputs are sorted in.
+    /// Use `KeyOrder::Collating` for files sorted on z/OS, where letters sort before digits.
+    #[must_use]
+    pub const fn with_key_order(mut self, order: KeyOrder) -> Self {
+        self.order = order;
+        self
     }
 
     /// Excludes `slot` from comparison.
@@ -179,7 +190,7 @@ impl<'plan> Comparison<'plan> {
         right.advance(self, &mut summary, &mut sink)?;
         while left.live || right.live {
             let order = match (left.live, right.live) {
-                (true, true) => left.key.compare(&right.key),
+                (true, true) => left.key.compare(&right.key, self.order),
                 (true, false) => Ordering::Less,
                 _ => Ordering::Greater,
             };
@@ -346,7 +357,10 @@ impl<S: RecordStream> Cursor<S> {
                 ));
                 continue;
             }
-            match self.has_previous.then(|| self.previous.compare(&self.key)) {
+            match self
+                .has_previous
+                .then(|| self.previous.compare(&self.key, comparison.order))
+            {
                 Some(Ordering::Greater) => {
                     return Err(CompareError::Unsorted {
                         side: self.side,

@@ -6,7 +6,8 @@ use std::io::Cursor;
 
 use twinrun_codec::{ByteOrder, CodePage, Decimal};
 use twinrun_compare::{
-    CompareError, Comparison, ControlTotals, DifferenceKind, Mismatch, Side, Summary, Value,
+    CompareError, Comparison, ControlTotals, DifferenceKind, KeyOrder, Mismatch, Side, Summary,
+    Value,
 };
 use twinrun_copybook::{Layout, SourceFormat, parse};
 use twinrun_record::{DecodedRecord, DecodingReader, Options, Plan, Scope};
@@ -556,5 +557,32 @@ fn comparison_is_deterministic() -> TestResult {
         .iter()
         .all(|line| line.starts_with(&format!("{:?}", DifferenceKind::Field(Mismatch::Value))));
     assert!(kinds_present);
+    Ok(())
+}
+
+/// Guards CMP-005: files sorted on z/OS align when the key order says so.
+/// In EBCDIC letters sort before digits, so Unicode order rejects the same file as unsorted.
+#[test]
+fn ebcdic_collating_order_aligns_mainframe_sorted_files() -> TestResult {
+    let (layout, plan) = compile("01 R. 05 K PIC X(2). 05 V PIC X.")?;
+    let sorted_on_zos = [text("AAx", 3)?, text("ZZy", 3)?, text("11z", 3)?];
+    let unicode = Comparison::new(&plan, vec![0])?;
+    let result = run(&layout, &unicode, &plan, &sorted_on_zos, &sorted_on_zos);
+    assert_eq!(
+        result.err(),
+        Some(CompareError::Unsorted {
+            side: Side::Legacy,
+            record: 3
+        })
+    );
+    let ebcdic =
+        Comparison::new(&plan, vec![0])?.with_key_order(KeyOrder::Collating(CodePage::Cp037));
+    let mut target = sorted_on_zos.to_vec();
+    if let Some(value) = target.get_mut(2).and_then(|record| record.get_mut(2)) {
+        *value = 0xA8;
+    }
+    let (summary, lines) = run(&layout, &ebcdic, &plan, &sorted_on_zos, &target)?;
+    assert_eq!(lines, ["Field(Value) L3 T3 key='11' V: 'z' -> 'y'"]);
+    assert_eq!(summary.matched, 3);
     Ok(())
 }

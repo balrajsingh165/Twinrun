@@ -1,6 +1,6 @@
 # Twinrun: working agreement for Claude Code
 
-Twinrun is an independent behavioral-equivalence verifier for legacy system migrations. It compares what a legacy system produced with what its replacement produces, field by field, and turns the result into signed evidence. The product is pre-release. Phase 1 (Twinrun Compare) is in progress: the decoders, the copybook parser, record decoding and key-aligned comparison exist; rules files, triage, evidence and the command line do not.
+Twinrun is an independent behavioral-equivalence verifier for legacy system migrations. It compares what a legacy system produced with what its replacement produces, field by field, and turns the result into signed evidence. The product is pre-release. Phase 1 (Twinrun Compare) is in progress: the decoders, the copybook parser, record decoding and key-aligned comparison, clustering and the `twinrun` command exist; rules files and signed evidence do not.
 
 Read these before changing anything:
 
@@ -24,6 +24,8 @@ Run everything from the repository root.
 | Source policy only | `python tools/policy_check.py` |
 | Decoder throughput | `cargo run --release --locked --example throughput -p twinrun-codec` |
 | Record decoding throughput | `cargo run --release --locked --example record_throughput -p twinrun-record` |
+| Build the documentation site | `mdbook build docs/website` (mdBook 0.5.4) |
+| Regenerate site images from the real binary | `python tools/render_terminal.py --binary target/release/twinrun --out docs/website/src/images` |
 | Regenerate code page tables | `python tools/gen_codepages.py --ucm-dir <dir of pinned ICU .ucm files>` |
 
 One-time setup: `rustup` (the toolchain is pinned in `rust-toolchain.toml`), `cargo install cargo-deny --version 0.22.3 --locked`, `python -m pip install ruff==0.17.7`. Details are in [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
@@ -36,11 +38,15 @@ One-time setup: `rustup` (the toolchain is pinned in `rust-toolchain.toml`), `ca
 | `crates/twinrun-copybook` | Copybook parser: source to resolved layout. Zero dependencies |
 | `crates/twinrun-record` | Decoding plans and fixed-length record reading. Depends only on the two crates above |
 | `crates/twinrun-compare` | Merge join by key, field comparison, control totals |
+| `crates/twinrun-triage` | Clusters differences by field and difference pattern |
+| `crates/twinrun-cli` | The `twinrun` binary: `demo`, `layout`, `compare` |
 | `crates/twinrun-codec/src/ebcdic/tables.rs` | Generated. Never edit by hand |
 | `tools/verify.py` | The quality gate. CI runs exactly this |
 | `tools/policy_check.py` | Enforces the no-comment and docstring rules |
 | `tools/gen_codepages.py` | Generates the code page tables from digest-pinned ICU files |
 | `docs/` | All project documentation, including `docs/security/` and `docs/adr/` |
+| `docs/website/` | The user documentation site (mdBook), published to docs-twinrun.fortiqo.xyz |
+| `.github/workflows/release.yml` | Builds and publishes binaries when a `v*` tag is pushed |
 | `todo.md` | Every task, open and done |
 
 ## todo.md protocol

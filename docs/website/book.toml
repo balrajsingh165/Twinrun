@@ -1,0 +1,15 @@
+[book]
+title = "Twinrun"
+description = "Independent behavioural-equivalence verification for legacy system migrations"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+cname = "docs-twinrun.fortiqo.xyz"
+git-repository-url = "https://github.com/balrajsingh165/Twinrun"
+edit-url-template = "https://github.com/balrajsingh165/Twinrun/edit/main/docs/website/{path}"
+additional-css = ["theme/custom.css"]
+no-section-label = true

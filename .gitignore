@@ -28,3 +28,5 @@ evidence-*.tar
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+/docs/website/book/

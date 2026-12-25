@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="443" viewBox="0 0 910 443" role="img" aria-label="Compare a file with itself">
+<rect width="910" height="443" rx="10" fill="#0d1117"/>
+<rect width="910" height="36" rx="10" fill="#161b22"/>
+<rect y="26" width="910" height="10" fill="#161b22"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="18" r="6" fill="#febc2e"/>
+<circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text x="455.0" y="23" fill="#8b949e" text-anchor="middle" font-family="sans-serif" font-size="13">Compare a file with itself</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<text x="18" y="54" fill="#e6edf3" font-weight="700" xml:space="preserve">$ twinrun compare --copybook twinrun-demo/ACCOUNT.cpy --legacy twinrun-demo/legacy.dat \</text>
+<text x="18" y="74" fill="#e6edf3" font-weight="700" xml:space="preserve">    --target twinrun-demo/legacy.dat --key ACCT-ID --codepage CP037 --byte-order big \</text>
+<text x="18" y="94" fill="#e6edf3" font-weight="700" xml:space="preserve">    --ignore RUN-STAMP</text>
+<text x="18" y="114" fill="#c9d1d9" font-weight="400" xml:space="preserve">Twinrun 0.1.0-alpha compare</text>
+<text x="18" y="134" fill="#c9d1d9" font-weight="400" xml:space="preserve">  legacy  twinrun-demo/legacy.dat  (1000 records)</text>
+<text x="18" y="154" fill="#c9d1d9" font-weight="400" xml:space="preserve">  target  twinrun-demo/legacy.dat  (1000 records)</text>
+<text x="18" y="174" fill="#c9d1d9" font-weight="400" xml:space="preserve"></text>
+<text x="18" y="194" fill="#c9d1d9" font-weight="400" xml:space="preserve">Matched 1000, of which 0 differ. Missing 0, extra 0. Duplicate keys 0 legacy, 0 target. Undecodable keys</text>
+<text x="18" y="214" fill="#c9d1d9" font-weight="400" xml:space="preserve">    0 legacy, 0 target.</text>
+<text x="18" y="234" fill="#c9d1d9" font-weight="400" xml:space="preserve">Control totals: all equal (a fast check, not proof of equality)</text>
+<text x="18" y="254" fill="#c9d1d9" font-weight="400" xml:space="preserve"></text>
+<text x="18" y="274" fill="#c9d1d9" font-weight="400" xml:space="preserve">No differences.</text>
+<text x="18" y="294" fill="#c9d1d9" font-weight="400" xml:space="preserve"></text>
+<text x="18" y="314" fill="#c9d1d9" font-weight="400" xml:space="preserve">Limitations:</text>
+<text x="18" y="334" fill="#c9d1d9" font-weight="400" xml:space="preserve">  - starting state not controlled: outputs were compared from supplied files (SED-007)</text>
+<text x="18" y="354" fill="#c9d1d9" font-weight="400" xml:space="preserve">  - ignored by rule and not compared: RUN-STAMP</text>
+<text x="18" y="374" fill="#c9d1d9" font-weight="400" xml:space="preserve"></text>
+<text x="18" y="394" fill="#c9d1d9" font-weight="400" xml:space="preserve">Result: passed with limitations (0 clusters, 0 differences)</text>
+<text x="18" y="414" fill="#8b949e" font-weight="400" xml:space="preserve">exit code 0</text>
+</g>
+</svg>

@@ -1,0 +1,114 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-musl
+            label: linux-x86_64
+            binary: twinrun
+          - os: windows-2025
+            target: x86_64-pc-windows-msvc
+            label: windows-x86_64
+            binary: twinrun.exe
+          - os: macos-15
+            target: aarch64-apple-darwin
+            label: macos-arm64
+            binary: twinrun
+          - os: macos-15
+            target: x86_64-apple-darwin
+            label: macos-x86_64
+            binary: twinrun
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the musl toolchain
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - name: Add the build target
+        run: rustup target add ${{ matrix.target }}
+      - name: Test
+        if: matrix.target != 'x86_64-apple-darwin'
+        run: cargo test --workspace --locked
+      - name: Build the release binary
+        run: cargo build --release --locked -p twinrun-cli --target ${{ matrix.target }}
+      - name: Package
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+          LABEL: ${{ matrix.label }}
+          TARGET: ${{ matrix.target }}
+          BINARY: ${{ matrix.binary }}
+        run: |
+          name="twinrun-${TAG}-${LABEL}"
+          mkdir -p "dist/${name}"
+          cp "target/${TARGET}/release/${BINARY}" "dist/${name}/"
+          cp LICENSE "dist/${name}/"
+          printf 'twinrun %s\n\nRun:  ./twinrun help\nDemo: ./twinrun demo twinrun-demo\nDocs: https://docs-twinrun.fortiqo.xyz\n' "${TAG}" > "dist/${name}/README.txt"
+          cd dist
+          if [ "${RUNNER_OS}" = "Windows" ]; then
+            7z a -tzip "${name}.zip" "${name}" > /dev/null
+          else
+            tar -czf "${name}.tar.gz" "${name}"
+          fi
+      - name: Upload the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.label }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: publish the release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download every package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Write checksums
+        working-directory: dist
+        run: sha256sum twinrun-* > SHA256SUMS && cat SHA256SUMS
+      - name: Create the GitHub release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          prerelease=""
+          case "${TAG}" in *-*) prerelease="--prerelease" ;; esac
+          cat > notes.md <<NOTES
+          Prebuilt \`twinrun\` binaries for Linux (x86_64, static), Windows (x86_64) and macOS (Apple silicon and Intel).
+
+          Verify a download with \`sha256sum -c SHA256SUMS --ignore-missing\`. Binaries are not yet code-signed (T-322).
+
+          Setup guide: https://docs-twinrun.fortiqo.xyz
+          NOTES
+          gh release create "${TAG}" --repo "${REPOSITORY}" --title "twinrun ${TAG}" --notes-file notes.md ${prerelease} twinrun-* SHA256SUMS

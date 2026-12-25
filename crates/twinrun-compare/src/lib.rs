@@ -9,6 +9,6 @@ mod value;
 
 pub use align::{Comparison, Difference, DifferenceKind, RecordStream, Summary};
 pub use error::{CompareError, Side};
-pub use key::KeyBuffer;
+pub use key::{KeyBuffer, KeyOrder};
 pub use totals::{ControlTotals, TotalsComparison};
 pub use value::{Mismatch, Value};

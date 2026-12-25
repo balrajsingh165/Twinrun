@@ -1,0 +1,20 @@
+[package]
+name = "twinrun-triage"
+description = "Groups comparison differences into clusters by field and difference pattern"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+twinrun-codec = { path = "../twinrun-codec" }
+twinrun-compare = { path = "../twinrun-compare" }
+twinrun-record = { path = "../twinrun-record" }
+
+[dev-dependencies]
+twinrun-copybook = { path = "../twinrun-copybook" }
+
+[lints]
+workspace = true

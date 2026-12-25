@@ -32,12 +32,13 @@ Small, local choices belong in the pull request description instead.
 | [0002](0002-canonical-decimal.md) | Canonical exact decimal as the numeric comparison value | Accepted | 2026-12-13 |
 | [0003](0003-generated-code-page-tables.md) | Code page tables generated from digest-pinned sources | Accepted | 2026-12-13 |
 | [0004](0004-source-policy-and-single-gate.md) | Source policy and a single quality gate | Accepted | 2026-12-13 |
+| [0005](0005-rust-command-line-tool.md) | The command-line tool is written in Rust | Accepted | 2026-12-25 |
 
 ## Decisions that need a record before the dependent code merges
 
 | Decision | Todo |
 | --- | --- |
-| Language of the Phase 1 command-line tool and control plane | T-018 |
+| Language of the control plane | Open |
 | In-memory batch format, including whether to depend on Apache Arrow | T-145 |
 | Difference store, including Parquet and DuckDB | T-187 |
 | Canonical serialization for hashed records, and the hash algorithm | T-186 |

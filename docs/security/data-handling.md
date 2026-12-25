@@ -92,6 +92,10 @@ Allowed: `record 48213 field BILL-DETAIL.TAX-AMOUNT: byte 0x40 at offset 3 is no
 
 Not allowed: `could not parse tax amount "1234.5 " for account 4539...`.
 
+### 5.1 Cluster examples
+
+Cluster examples copy record values out of the comparison. They are handled as class C3 data, held in memory only, and capped per cluster. `Clusterer::with_examples(0)` keeps counts without any record values for results that leave a restricted environment.
+
 ## 6. Product rules: access to data
 
 | Rule | Requirement |
